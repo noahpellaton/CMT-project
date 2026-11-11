@@ -111,7 +111,7 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
     }
 
     // En-tête du fichier CSV
-    fprintf(file, "Time,PM2.5\n");
+    fprintf(file, "Time,PM25\n");
 
     for(int i = 0; i < nbData; i++) {
 
@@ -139,7 +139,7 @@ int main(){
     int nbafficher = 100;
     for(int i = 0; i < nbafficher; i++){
     showMesurment(&table[i]);
-    WriteFile("PM25.csv", table, nbData);  
+    WriteFile("data/PM25.csv", table, nbData);  
     }
     return 0;
 
