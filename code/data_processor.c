@@ -1,8 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-
+#define MAX_TABLE_LENGTH 35100
 
 struct Mesurment{
     char location[256];
@@ -58,8 +57,8 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
         return -1;
     }
     int n = 0;
-    char buffer[35600];
-    while(fgets(buffer,35600, file) != NULL){
+    char buffer[MAX_TABLE_LENGTH];
+    while(fgets(buffer, MAX_TABLE_LENGTH, file) != NULL){
         if (n >= longueur) break;
         int isok = ReadLine(buffer, &table[n]);
         if (isok) n = n+1;
@@ -71,8 +70,8 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
 
 int main(){
     printf("debut du programme\n");
-    struct Mesurment * table = malloc(35600 * sizeof(struct Mesurment));
-    int nbData = ReadFile("Wanliu.csv", table, 35600);
+    struct Mesurment * table = malloc(MAX_TABLE_LENGTH * sizeof(struct Mesurment));
+    int nbData = ReadFile("Wanliu.csv", table, MAX_TABLE_LENGTH);
     printf("Nombre de mesures : %d\n", nbData);
     int nbafficher = 100;
     for(int i = 0; i < nbafficher; i++){
