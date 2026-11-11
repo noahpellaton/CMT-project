@@ -1,25 +1,57 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #define MAX_TABLE_LENGTH 35100
 
+double ConvertTime(int year, int month, int day, int hour) {
+
+    struct tm date = {0};
+    date.tm_year = year - 1900;
+    date.tm_mon = month - 1;
+    date.tm_mday = day;
+    date.tm_hour = hour;
+    time_t t = mktime(&date);
+
+    struct tm start = {0};
+    start.tm_year = 2013 - 1900;
+    start.tm_mon = 2;
+    start.tm_mday = 1;
+
+    time_t t0 = mktime(&start);
+    return difftime(t, t0) / 3600.0;
+};
 struct Mesurment{
     char location[256];
     double PM2_5Concentration;
+    double time;
 };
 
 void showMesurment(struct Mesurment * mesurment){
-    printf("location: %s, PM2.5 Concentration: %f\n", mesurment->location, mesurment->PM2_5Concentration);
+    printf("Time: %.0f h, PM2.5: %.2f\n", mesurment->time, mesurment->PM2_5Concentration);
 }
 
 int ReadLine(char * line, struct Mesurment * mesurment){
     char * p = line;
     char * virgule = NULL;
+    int year, month, day, hour;
     for(int i = 0; i < 17; i++){
         virgule = strchr(p, ',');
         if (virgule == NULL){
             printf("unavaible line\n");
             return 0;
+        }
+        if(i==1){
+            year = atoi(p);
+        }
+        if(i==2){
+            month = atoi(p);
+        }
+        if(i==3){
+            day = atoi(p);
+        }
+        if(i==4){
+            hour = atoi(p);
         }
         if(i==5){
             mesurment->PM2_5Concentration = atof(p);
@@ -37,9 +69,10 @@ int ReadLine(char * line, struct Mesurment * mesurment){
             }
             int longueur = fin - (virgule + 1);
         
-        
             strncpy(mesurment->location, virgule + 1, longueur);
             mesurment->location[longueur] = '\0';
+
+        mesurment->time = ConvertTime(year, month, day, hour);
         }
         p=virgule+1;
 
@@ -68,6 +101,36 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
 
     }
 
+    int WriteFile(char *FileName, struct Mesurment *table, int nbData) {
+
+    FILE *file = fopen(FileName, "w");
+
+    if(file == NULL) {
+        printf("Erreur lors de la creation du fichier\n");
+        return -1;
+    }
+
+    // En-tête du fichier CSV
+    fprintf(file, "Time,PM2.5\n");
+
+    for(int i = 0; i < nbData; i++) {
+
+        // On ignore les valeurs manquantes
+        if(table[i].PM2_5Concentration >= 0) {
+
+            fprintf(file, "%.0f,%.2f\n",
+                    table[i].time,
+                    table[i].PM2_5Concentration);
+        }
+    }
+
+    fclose(file);
+
+    printf("Fichier %s cree avec succes !\n", FileName);
+
+    return 1;
+}
+
 int main(){
     printf("debut du programme\n");
     struct Mesurment * table = malloc(MAX_TABLE_LENGTH * sizeof(struct Mesurment));
@@ -75,7 +138,8 @@ int main(){
     printf("Nombre de mesures : %d\n", nbData);
     int nbafficher = 100;
     for(int i = 0; i < nbafficher; i++){
-    showMesurment(&table[i]);  
+    showMesurment(&table[i]);
+    WriteFile("PM25.csv", table, nbData);  
     }
     return 0;
 
