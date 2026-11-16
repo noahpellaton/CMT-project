@@ -26,18 +26,10 @@ num_periods = 150;
 
 
 
-% Test de stationnarité
-[h,pValue] = adftest(train_data);
-
-fprintf('Résultat du test : %d\n', h);
-fprintf('P-value : %.4f\n', pValue);
-
-
-
-
 Concentration_forecast = forecast( estimate_Model1, num_periods, train_data)
 forecastHours = hours_valid(n_train + 1:n_train + num_periods);
 plot(forecastHours, Concentration_forecast, "r--", "LineWidth", 1.5);
 legend("Observed", "Forecast");
 xlabel("Time");
 ylabel("PM2.5 concentration");
+saveas(gcf, "visualisation/forecast.png");
