@@ -12,7 +12,6 @@ double ConvertTime(int year, int month, int day, int hour) {
     date.tm_mon = month - 1;
     date.tm_mday = day;
     date.tm_hour = hour;
-    date.tm_isdst = -1;
 
     time_t t = mktime(&date);
 
@@ -21,8 +20,8 @@ double ConvertTime(int year, int month, int day, int hour) {
     start.tm_mon = 2;
     start.tm_mday = 1;
     start.tm_isdst = -1;
-
-    return difftime(t, mktime(&start)) / 3600.0;
+    time_t t0 = mktime(&start);
+    return difftime(t, t0) / 3600.0;
 }
 
 // Structure containing only the required data
@@ -36,10 +35,6 @@ struct Measurement {
 int ReadLine(char *line, struct Measurement *data) {
     int year, month, day, hour;
 
-    if (sscanf(line, "%*[^,],%d,%d,%d,%d,%lf",
-               &year, &month, &day, &hour, &data->PM25) != 5)
-        return 0;
-
     data->Month = month;
     data->Time = ConvertTime(year, month, day, hour);
 
@@ -48,6 +43,7 @@ int ReadLine(char *line, struct Measurement *data) {
 
 // Read CSV file
 int ReadFile(char *filename, struct Measurement *table) {
+    printf("FICHIER OUVERT\n");
     char path[1024];
     snprintf(path, sizeof(path), "data/%s", filename);
 
@@ -66,7 +62,7 @@ int ReadFile(char *filename, struct Measurement *table) {
            && n < MAX_TABLE_LENGTH) {
 
         if (ReadLine(buffer, &table[n]))
-            n++;
+            n = n + 1;
     }
 
     fclose(file);
@@ -74,17 +70,17 @@ int ReadFile(char *filename, struct Measurement *table) {
 }
 
 // Write output CSV
-void WriteFile(char *filename, struct Measurement *table, int n) {
+void WriteFile(char *filename, struct Measurement *table, int nbData) {
     FILE *file = fopen(filename, "w");
 
     if (file == NULL) {
         printf("Error creating file\n");
-        return;
+        return -1;
     }
 
     fprintf(file, "Time,Month,PM25\n");
 
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < nbData; i++) {
         if (table[i].PM25 >= 0) {
             fprintf(file, "%.0f,%d,%.2f\n",
                     table[i].Time,
@@ -97,17 +93,17 @@ void WriteFile(char *filename, struct Measurement *table, int n) {
 }
 
 int main() {
-    struct Measurement *table =
-        malloc(MAX_TABLE_LENGTH * sizeof(struct Measurement));
+        printf("debut du programme\n");
+    struct Measurement *table = malloc(MAX_TABLE_LENGTH * sizeof(struct Measurement));
 
     if (table == NULL)
         return 1;
 
-    int n = ReadFile("Wanliu.csv", table);
+    int nbData = ReadFile("Wanliu.csv", table);
 
-    if (n >= 0) {
-        printf("Number of measurements: %d\n", n);
-        WriteFile("data/PM25.csv", table, n);
+    if (nbData >= 0) {
+        printf("Number of measurements: %d\n", nbData);
+        WriteFile("data/PM25.csv", table, nbData);
     }
 
     free(table);

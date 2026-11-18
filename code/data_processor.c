@@ -89,8 +89,10 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
         printf("Error opening file %s\n", path);
         return -1;
     }
+
     int n = 0;
     char buffer[MAX_TABLE_LENGTH];
+    //(buffer, sizeof(buffer), file);  Skip header
     while(fgets(buffer, MAX_TABLE_LENGTH, file) != NULL){
         if (n >= longueur) break;
         int isok = ReadLine(buffer, &table[n]);
