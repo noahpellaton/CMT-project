@@ -61,7 +61,7 @@ int ReadLine(char * line, struct Mesurment * mesurment){
         if(i==5){// find PM2.5
             mesurment->PM2_5Concentration = atof(p);
         }
-        if (i=11){
+        if (i==11){
             mesurment->temperature = atof(p);
         }
 
