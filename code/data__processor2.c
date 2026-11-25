@@ -5,8 +5,8 @@
 
 #define MAX_TABLE_LENGTH 35100
 
-// Convert date into hours since March 1, 2013
 double ConvertTime(int year, int month, int day, int hour) {
+    // Convert date into hours since March 1, 2013
     struct tm date = {0};
     date.tm_year = year - 1900;
     date.tm_mon = month - 1;
@@ -24,15 +24,17 @@ double ConvertTime(int year, int month, int day, int hour) {
     return difftime(t, t0) / 3600.0;
 }
 
-// Structure containing only the required data
+
 struct Measurement {
+    // Structure containing only the required data
     double Time;
     int Month;
     double PM25;
 };
 
-// Read one CSV line
 int ReadLine(char *line, struct Measurement *data) {
+    
+    // Read one CSV line
     int year, month, day, hour;
 
     data->Month = month;
@@ -41,9 +43,10 @@ int ReadLine(char *line, struct Measurement *data) {
     return 1;
 }
 
-// Read CSV file
 int ReadFile(char *filename, struct Measurement *table) {
-    printf("FICHIER OUVERT\n");
+    // Read CSV file
+
+    printf("FICHIER OUVERT\n"); // test to verify the function works
     char path[1024];
     snprintf(path, sizeof(path), "data/%s", filename);
 
@@ -67,10 +70,10 @@ int ReadFile(char *filename, struct Measurement *table) {
 
     fclose(file);
     return n;
-}
+};
 
-// Write output CSV
-void WriteFile(char *filename, struct Measurement *table, int nbData) {
+int WriteFile(char *filename, struct Measurement *table, int nbData) {
+    // Write output CSV
     FILE *file = fopen(filename, "w");
 
     if (file == NULL) {
@@ -81,6 +84,7 @@ void WriteFile(char *filename, struct Measurement *table, int nbData) {
     fprintf(file, "Time,Month,PM25\n");
 
     for (int i = 0; i < nbData; i++) {
+
         if (table[i].PM25 >= 0) {
             fprintf(file, "%.0f,%d,%.2f\n",
                     table[i].Time,

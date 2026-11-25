@@ -4,8 +4,9 @@
 #include <time.h>
 #define MAX_TABLE_LENGTH 35100
 
-double ConvertTime(int year, int month, int day, int hour) {
 
+double ConvertTime(int year, int month, int day, int hour) {
+    // Time convertiser 
     struct tm date = {0};
     date.tm_year = year - 1900;
     date.tm_mon = month - 1;
@@ -22,16 +23,19 @@ double ConvertTime(int year, int month, int day, int hour) {
     return difftime(t, t0) / 3600.0;
 };
 struct Mesurment{
+    // definition of the variable of intrest 
     char location[256];
     double PM2_5Concentration;
     double time;
 };
 
 void showMesurment(struct Mesurment * mesurment){
+    // print the time of the mesures and their PM2.4 concentration
     printf("Time: %.0f h, PM2.5: %.2f\n", mesurment->time, mesurment->PM2_5Concentration);
 }
 
 int ReadLine(char * line, struct Mesurment * mesurment){
+
     char * p = line;
     char * virgule = NULL;
     int year, month, day, hour;
@@ -41,19 +45,19 @@ int ReadLine(char * line, struct Mesurment * mesurment){
             printf("unavaible line\n");
             return 0;
         }
-        if(i==1){
+        if(i==1){ //find year
             year = atoi(p);
         }
-        if(i==2){
+        if(i==2){ // find month 
             month = atoi(p);
         }
-        if(i==3){
+        if(i==3){ // find day
             day = atoi(p);
         }
-        if(i==4){
+        if(i==4){ // find hour 
             hour = atoi(p);
         }
-        if(i==5){
+        if(i==5){// find PM2.5
             mesurment->PM2_5Concentration = atof(p);
         }
 
@@ -81,9 +85,10 @@ int ReadLine(char * line, struct Mesurment * mesurment){
 }
 
 int ReadFile(char * FileName, struct Mesurment * table, int longueur){
-    printf("FICHIER OUVERT\n");
+    // read file
+    printf("FICHIER OUVERT\n"); //test to chech that the file is open 
     char path[1024]; 
-    snprintf(path,sizeof(path),"%s/%s","data", FileName);
+    snprintf(path,sizeof(path),"data/%s", FileName);
     FILE * file = fopen(path,"r");
     if (file == NULL) {
         printf("Error opening file %s\n", path);
@@ -92,9 +97,10 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
 
     int n = 0;
     char buffer[MAX_TABLE_LENGTH];
-    //(buffer, sizeof(buffer), file);  Skip header
+    
     while(fgets(buffer, MAX_TABLE_LENGTH, file) != NULL){
         if (n >= longueur) break;
+        // ignore header 
         int isok = ReadLine(buffer, &table[n]);
         if (isok) n = n+1;
     }
