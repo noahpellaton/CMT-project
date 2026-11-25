@@ -27,11 +27,12 @@ struct Mesurment{
     char location[256];
     double PM2_5Concentration;
     double time;
+    double temperature;
 };
 
 void showMesurment(struct Mesurment * mesurment){
     // print the time of the mesures and their PM2.4 concentration
-    printf("Time: %.0f h, PM2.5: %.2f\n", mesurment->time, mesurment->PM2_5Concentration);
+    printf("Time: %.0f h, PM2.5: %.2f, Temperature: %.2f\n", mesurment->time, mesurment->PM2_5Concentration, mesurment->temperature);
 }
 
 int ReadLine(char * line, struct Mesurment * mesurment){
@@ -59,6 +60,9 @@ int ReadLine(char * line, struct Mesurment * mesurment){
         }
         if(i==5){// find PM2.5
             mesurment->PM2_5Concentration = atof(p);
+        }
+        if (i=11){
+            mesurment->temperature = atof(p);
         }
 
         if(i==16){
@@ -119,16 +123,17 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
     }
 
     // En-tête du fichier CSV
-    fprintf(file, "Time,PM25\n");
+    fprintf(file, "Time,PM25,Temperature\n");
 
     for(int i = 0; i < nbData; i++) {
 
         // On ignore les valeurs manquantes
         if(table[i].PM2_5Concentration >= 0) {
 
-            fprintf(file, "%.0f,%.2f\n",
+            fprintf(file, "%.0f,%.2f,%.2f\n",
                     table[i].time,
-                    table[i].PM2_5Concentration);
+                    table[i].PM2_5Concentration,
+                    table[i].temperature);
         }
     }
 
