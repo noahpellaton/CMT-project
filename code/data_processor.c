@@ -28,11 +28,12 @@ struct Mesurment{
     double PM2_5Concentration;
     double time;
     double temperature;
+    int Month;
 };
 
 void showMesurment(struct Mesurment * mesurment){
-    // print the time of the mesures and their PM2.4 concentration
-    printf("Time: %.0f h, PM2.5: %.2f, Temperature: %.2f\n", mesurment->time, mesurment->PM2_5Concentration, mesurment->temperature);
+    // print the time of the mesures and their PM2.5 concentration
+    printf("Time: %.0f h, PM2.5: %.2f, Temperature: %.2f, Month : %d\n", mesurment->time, mesurment->PM2_5Concentration, mesurment->temperature, mesurment -> Month);
 }
 
 int ReadLine(char * line, struct Mesurment * mesurment){
@@ -51,6 +52,8 @@ int ReadLine(char * line, struct Mesurment * mesurment){
         }
         if(i==2){ // find month 
             month = atoi(p);
+            mesurment -> Month = month;
+
         }
         if(i==3){ // find day
             day = atoi(p);
@@ -97,14 +100,20 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
     if (file == NULL) {
         printf("Error opening file %s\n", path);
         return -1;
-    }
-
-    int n = 0;
+    } 
     char buffer[MAX_TABLE_LENGTH];
+    if (fgets(buffer, MAX_TABLE_LENGTH, file) == NULL) {
+       fclose(file);
+       return 0;
+    }
+    
+    int n = 0;
+   
     
     while(fgets(buffer, MAX_TABLE_LENGTH, file) != NULL){
         if (n >= longueur) break;
         // ignore header 
+
         int isok = ReadLine(buffer, &table[n]);
         if (isok) n = n+1;
     }
@@ -123,17 +132,18 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
     }
 
     // En-tête du fichier CSV
-    fprintf(file, "Time,PM25,Temperature\n");
+    fprintf(file, "Time,PM25,Temperature, Month\n");
 
     for(int i = 0; i < nbData; i++) {
 
         // On ignore les valeurs manquantes
-        if(table[i].PM2_5Concentration >= 0) {
+        if(table[i].PM2_5Concentration >0) {
 
-            fprintf(file, "%.0f,%.2f,%.2f\n",
+            fprintf(file, "%.0f,%.2f,%.2f, %d\n",
                     table[i].time,
                     table[i].PM2_5Concentration,
-                    table[i].temperature);
+                    table[i].temperature,
+                    table[i].Month);
         }
     }
 
@@ -147,13 +157,13 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
 int main(){
     printf("debut du programme\n");
     struct Mesurment * table = malloc(MAX_TABLE_LENGTH * sizeof(struct Mesurment));
-    int nbData = ReadFile("Wanliu.csv", table, MAX_TABLE_LENGTH);
+    int nbData = ReadFile("Tiantan.csv", table, MAX_TABLE_LENGTH);
     printf("Nombre de mesures : %d\n", nbData);
     int nbafficher = 100;
     for(int i = 0; i < nbafficher; i++){
     showMesurment(&table[i]);
-    WriteFile("data/PM25.csv", table, nbData);  
     }
+    WriteFile("data/PM25.csv", table, nbData);  
     return 0;
 
 }
