@@ -27,7 +27,7 @@ num_periods = 150;
 
 
 Concentration_forecast = forecast( estimate_Model1, num_periods, train_data)
-forecastHours = dates_valid(n_train + 1:n_train + num_periods);
+forecastHours = dates_valid(sn_train + 1:n_train + num_periods);
 plot(forecastHours, Concentration_forecast, "r--", "LineWidth", 1.5);
 legend("Observed", "Forecast");
 xtickformat("dd/MM/yyyy");
