@@ -156,14 +156,49 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
 
 int main(){
     printf("debut du programme\n");
+    // séparer par stations
+    char *stations[] = {"Aotizhongxin.csv", "Changping.csv", "Dingling.csv", "Dongsi.csv", "Guanyuan.csv",
+        "Gucheng.csv", "Huairou.csv", "Nongzhanguan.csv", "Shunyi.csv", "Tiantan.csv", "Wanliu.csv", "Wanshouxigong.csv"};
+    int nbStations = 12; 
+    
     struct Mesurment * table = malloc(MAX_TABLE_LENGTH * sizeof(struct Mesurment));
-    int nbData = ReadFile("Tiantan.csv", table, MAX_TABLE_LENGTH);
-    printf("Nombre de mesures : %d\n", nbData);
-    int nbafficher = 100;
-    for(int i = 0; i < nbafficher; i++){
-    showMesurment(&table[i]);
+    if (table == NULL) {
+        printf("Erreur d'allocation memoire\n");
+        return 1;
     }
-    WriteFile("data/PM25.csv", table, nbData);  
-    return 0;
 
-}
+    // traitement individuel des stations
+    for(int i = 0; i < nbStations; i++){
+        printf("\nTraitement de %s\n", stations[i]);
+
+        int nbData = ReadFile(stations[i], table, MAX_TABLE_LENGTH);  
+        if(nbData <= 0){
+            printf("Erreur de lecture de %s\n", stations[i]);
+            continue;
+        }
+
+        printf("Nombre de mesures : %d\n", nbData);
+
+         // nom du fichier de sortie : data/PM25_<station>.csv
+        char nomStation[256];
+        strncpy(nomStation, stations[i], sizeof(nomStation) - 1);
+        nomStation[sizeof(nomStation) - 1] = '\0';
+        char *point = strrchr(nomStation, '.');
+        if (point != NULL) *point = '\0';          // enlève ".csv"
+        
+        char filename[512];
+        snprintf(filename, sizeof(filename), "data/PM25_%s.csv", nomStation);
+
+        int nbafficher = 100;
+        if (nbData < nbafficher) nbafficher = nbData;
+        printf("Premieres mesures de %s :\n", stations[i]);
+        for(int k = 0; k < nbafficher; k++){
+            showMesurment(&table[k]);
+        }
+
+        WriteFile(filename, table, nbData);         // un fichier par station
+    }
+    free(table);
+    return 0;
+    
+}   
