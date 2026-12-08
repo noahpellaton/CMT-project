@@ -97,7 +97,7 @@ int WriteFile(char *filename, struct Measurement *table, int nbData) {
 }
 
 int main() {
-        printf("debut du programme\n");
+    printf("debut du programme\n");
     struct Measurement *table = malloc(MAX_TABLE_LENGTH * sizeof(struct Measurement));
 
     if (table == NULL)
