@@ -1,4 +1,4 @@
-function define_AQI_value(concentrations)
+function define_AQI_value(forecasted_concentrations, mesure_concentrations, dates)
   
     AQI_Breakpoints = [0 50;51 100;101 150;151 200; 201 300;301 400; 401 500];
 
@@ -7,22 +7,32 @@ function define_AQI_value(concentrations)
     AQI_labels = {'Good', 'Moderate', 'Unhealthy for Sensitive Groups', ...
         'Unhealthy', 'Very Unhealthy', 'Hazardous'};
     
-    concentration_means = zeros(size(concentrations));
-    I_high = zeros(size(concentrations));
-    I_low = zeros(size(concentrations));
-    C_high = zeros(size(concentrations));
-    C_low = zeros(size(concentrations));
+    concentration_means = zeros(size(forecasted_concentrations));
+    I_high = zeros(size(forecasted_concentrations));
+    I_low = zeros(size(forecasted_concentrations));
+    C_high = zeros(size(forecasted_concentrations));
+    C_low = zeros(size(forecasted_concentrations));
 
 
     % compute mean values in the last 24 hours
-    for i = 1 : length(concentrations)
-        if i <= 24
-            last_hours = concentrations(1:i);
-            concentration_means(i) = mean(last_hours);
+    for i = 1 : length(forecasted_concentrations)
+        if i <= 19
+            past_concentrations = mesure_concentrations(1:i);
+            futur_concentrations = forecasted_concentrations(i+1:i+5);
+            total = [past_concentrations ;futur_concentrations ]
+            concentration_means(i) = mean(total, "omitnan");
+        
+        elseif i > length(forecasted_concentrations) - 5
+            past_concentrations = mesure_concentrations(i-19:i-1);
+            futur_concentrations = forecasted_concentrations(i:end);
+            total = [past_concentrations; futur_concentrations];
+            concentration_means(i) = mean(total, "omitnan");
 
-        elseif i > 24
-            last_24h = concentrations(i-23:i);
-            concentration_means(i) = mean(last_24h,"omitnan");
+        else
+            past_concentrations  = mesure_concentrations(i-19:i);
+            futur_concentrations = forecasted_concentrations(i+1:i+5);
+            total = [past_concentrations; futur_concentrations];
+            concentration_means(i) = mean(total, "omitnan");
 
         end
         for j = 1:length(concentration_limits)
@@ -46,7 +56,7 @@ function define_AQI_value(concentrations)
 
     end
     edit data/AQI_parameters.csv
-    AQI_table = table(I_high,I_low,C_high, C_low, concentration_means,...
-        VariableNames = ["I_high", "I_low", "C_high", "C_low", "Mean_24h"]);
+    AQI_table = table(dates,I_high,I_low,C_high, C_low, concentration_means,...
+        VariableNames = ["date", "I_high", "I_low", "C_high", "C_low", "Mean_24h"]);
     writetable(AQI_table, "data/AQI_parameters.csv");
     

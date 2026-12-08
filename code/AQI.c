@@ -5,43 +5,27 @@
 
 // in this file we compute the Air Quality Index at a given time, to set an alarm if the AQI is > 200 ...
 
-double ConvertTime(int year, int month, int day, int hour) {
-    // Convert date into hours since March 1, 2013
-    struct tm date = {0};
-    date.tm_year = year - 1900;
-    date.tm_mon = month - 1;
-    date.tm_mday = day;
-    date.tm_hour = hour;
+struct AQI_parameters {
+    char date[30];
+    double I_high;
+    double I_low;
+    double C_high;
+    double C_low;
+    double C;
+    double AQI;
 
-    time_t t = mktime(&date);
-
-    struct tm start = {0};
-    start.tm_year = 2013 - 1900;
-    start.tm_mon = 2;
-    start.tm_mday = 1;
-    start.tm_isdst = -1;
-    time_t t0 = mktime(&start);
-    return difftime(t, t0) / 3600.0;
-}
-
-
-struct Mesurment{
-    
-    double date;
-    double observed_PM25;
-    double forecasted_PM25;
-
-}
+};
 
 double AQI_calculator(double I_high,double I_low,double C_high,double C_low,double C){
     double AQI = (I_high - I_low)/(C_high - C_low) * (C - C_low) + I_low;
     return AQI;
 }
 
-int read_file(char * FileName, struct Mesurment * table, int longueur){
+int read_file(char * FileName, struct AQI_parameters * table, int longueur){
     char path[1024]; 
     snprintf(path,sizeof(path),"data/%s", FileName);
     FILE * file = fopen(path,"r");
+
     if (file == NULL) {
         printf("Error opening file %s\n", path);
         return -1;
@@ -51,21 +35,44 @@ int read_file(char * FileName, struct Mesurment * table, int longueur){
        fclose(file);
        return 0;
     }
+    int count = 0;
+    while (fgets(buffer, MAX_TABLE_LENGTH, file) != NULL && count < longueur) {
+        if (ReadLine(buffer, &table[count])) {
+            table[count].AQI = AQI_calculator(
+                table[count].I_high,
+                table[count].I_low, 
+                table[count].C_high, 
+                table[count].C_low, 
+                table[count].C);
+            count++;
+        }
+    }
+    fclose(file);
+    return count;
+};
+
+int ReadLine(char *line, struct AQI_parameters *parameters) {
+    
+    // Read one CSV line
+    int result = scanf(line,"%[^,],%lf,%lf,%lf,%lf,%lf",  
+    parameters->date,
+    &parameters->I_high,
+    &parameters-> I_low,
+    &parameters->C_high,
+    &parameters->C_low,
+    &parameters->C);
+    return (result == 6);
+}
+
 int main(){
 
-   double Ihigh;
-    double Ilow;
-    double Chigh;
-    double Clow;
-    double C; 
-
+     struct AQI_parameters *table = malloc(MAX_TABLE_LENGTH * sizeof(struct AQI_parameters));
     // calculate AQI for random forest regression model
-    red_file("data/forecasted_PM25_forest_5h.csv", table, MAX_TABLE_LENGTH);
+    read_file("AQI_parameters.csv", table, MAX_TABLE_LENGTH);
 
-
-
-
- 
+    ReadLine("AQI_parameters.csv", table);
+    
+    return 0;
 
 }
 
