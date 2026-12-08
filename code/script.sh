@@ -1,17 +1,35 @@
 # configuration
-alias matlab=/usr/local/bin/matlab-2021b
+alias matlab=C:/Users/Noah/Programm/bin/matlab.cmd
 
-# compile
-gcc -Wall -O2 -o c_square c_square.c -lm
+# compile of C programs
+gcc -Wall -O2 -o data_processor.exe data_processor2c -lm
+gcc -Wall -O2 -o AQI.exe AQI.c -lm
 
 # 1. Option 1: pass data through files
+./data_processor.exe
 
-matlab -batch "gennum" > intermediate.txt
-cat intermediate.txt | ./c_square > results.txt
-matlab -batch "analyze('results.txt')"
+# execute ARIMA model in MATLAB 
+matlab -batch "run('define_ARIMA_values.mlx')"
+matlab -batch "run('date_setting.mlx')"
+matlab -batch  "run('model_ARIMA.mlx')"
 
-# 2. Option 2: piping and combining through &&
+# calcule AQI values for first model 
+.\AQI.exe
 
-matlab -batch "gennum" | ./c_square > results.txt && matlab -batch "analyze('results.txt')"
+# save result for first model
 
+cp AQI.csv AQI_model1.csv
 
+# same process for second model
+
+matlab -batch "run('define_forest_values.mlx')"
+matlab -batch "run('forest_model.mlx')"
+
+# AQI values for second model 
+.\AQI.exe
+
+# save result for second model
+cp AQI.csv AQI_model2.csv
+
+# compare results 
+matlab -batch "run('compare_models.mlx')"

@@ -4,8 +4,6 @@ function define_AQI_value(forecasted_concentrations, mesure_concentrations, date
 
     concentration_limits = [0 12; 12.1 35.4; 35.5 55.4; 55.5 150.4; 150.5 250.4; 250.5 350.4; 350.5 500.4];
 
-    AQI_labels = {'Good', 'Moderate', 'Unhealthy for Sensitive Groups', ...
-        'Unhealthy', 'Very Unhealthy', 'Hazardous'};
     
     concentration_means = zeros(size(forecasted_concentrations));
     I_high = zeros(size(forecasted_concentrations));
