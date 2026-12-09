@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#define MAX_TABLE_LENGTH 35100
+#define MAX_TABLE_LENGTH 36000
 
 
 double ConvertTime(int year, int month, int day, int hour) {
@@ -156,49 +156,38 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
 
 int main(){
     printf("debut du programme\n");
-    // séparer par stations
-    char *stations[] = {"Aotizhongxin.csv", "Changping.csv", "Dingling.csv", "Dongsi.csv", "Guanyuan.csv",
-        "Gucheng.csv", "Huairou.csv", "Nongzhanguan.csv", "Shunyi.csv", "Tiantan.csv", "Wanliu.csv", "Wanshouxigong.csv"};
-    int nbStations = 12; 
+
+    //Choose the station you want to work on here
+    char* station_name ="Wanliu.csv";
     
     struct Mesurment * table = malloc(MAX_TABLE_LENGTH * sizeof(struct Mesurment));
+
     if (table == NULL) {
         printf("Erreur d'allocation memoire\n");
         return 1;
     }
 
-    // traitement individuel des stations
-    for(int i = 0; i < nbStations; i++){
-        printf("\nTraitement de %s\n", stations[i]);
 
-        int nbData = ReadFile(stations[i], table, MAX_TABLE_LENGTH);  
-        if(nbData <= 0){
-            printf("Erreur de lecture de %s\n", stations[i]);
-            continue;
-        }
+    int nbData = ReadFile(station_name, table, MAX_TABLE_LENGTH);  
 
-        printf("Nombre de mesures : %d\n", nbData);
-
-         // nom du fichier de sortie : data/PM25_<station>.csv
-        char nomStation[256];
-        strncpy(nomStation, stations[i], sizeof(nomStation) - 1);
-        nomStation[sizeof(nomStation) - 1] = '\0';
-        char *point = strrchr(nomStation, '.');
-        if (point != NULL) *point = '\0';          // enlève ".csv"
         
-        char filename[512];
-        snprintf(filename, sizeof(filename), "data/PM25_%s.csv", nomStation);
 
-        int nbafficher = 100;
-        if (nbData < nbafficher) nbafficher = nbData;
-        printf("Premieres mesures de %s :\n", stations[i]);
-        for(int k = 0; k < nbafficher; k++){
-            showMesurment(&table[k]);
-        }
+    printf("Nombre de mesures : %d\n", nbData);
 
-        WriteFile(filename, table, nbData);         // un fichier par station
+    
+    if (nbData >= 0) {
+    printf("Number of measurements: %d\n", nbData);
+    WriteFile("data/PM25.csv", table, nbData);
     }
+
+    int nbafficher = 100;
+    if (nbData < nbafficher) nbafficher = nbData;
+    printf("Premieres mesures de %s :\n", station_name);
+    
+    showMesurment(table);
+           
+    
     free(table);
     return 0;
     
-}   
+    }   
