@@ -22,7 +22,7 @@ Describe the purpose of the program.
 First of all, our main objective is to predict as precisely as possible the PM2.5 concentrations over a few hours, based on the past patterns of emissions. For this part, we used a machine learning model. Then we would be able to set up an alarm for when the PM2.5 concentrations would be too high and represent a consequent health risks. It could be a signal to stop the emissions or to advise the population to stay inside.
 
 Input files
-We have 12 input files for the 12 air monitoring stations located in/near Beijing. From those, we have access to many parameters values such as the time of the measure (year, month, day, hours), the PM2.5 concentration and also the one of other air pollutant. We also had access to different meteorological parameters like the temperature, the wind speed, the rain... Finally, the location as given. 
+We have 12 input files for the 12 air monitoring stations located in/near Beijing. Those files were taken from the website [1] From those, we have access to many parameters values such as the time of the measure (year, month, day, hours), the PM2.5 concentration and also the one of other air pollutant. We also had access to different meteorological parameters like the temperature, the wind speed, the rain... Finally, the location as given. 
 
 
 Output files
