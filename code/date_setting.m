@@ -1,0 +1,19 @@
+%% set target and train end date
+
+load("Variable_ARIMA.mat");
+
+train_end_date = datetime(2016,7,1,22,0,0);
+
+% the target is the PM2.5 concentration in 5h
+target = [PM25_concentration(6:end); NaN(5,1)]; 
+target_dates = [dates(6:end); NaT(5,1)];
+
+
+train_idx = target_dates < train_end_date;
+test_idx = target_dates >= train_end_date;
+
+
+dates_test = target_dates(test_idx);
+
+
+save("dates_separation.mat");

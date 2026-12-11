@@ -23,7 +23,7 @@ double AQI_calculator(double I_high,double I_low,double C_high,double C_low,doub
 
 int Read_file(char * FileName, struct AQI_parameters * table, int longueur){
     char path[1024]; 
-    snprintf(path,sizeof(path),"data/%s", FileName);
+    snprintf(path,sizeof(path),"results/%s", FileName);
 
     FILE * file = fopen(path,"r");
 

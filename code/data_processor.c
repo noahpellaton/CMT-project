@@ -40,7 +40,10 @@ int ReadLine(char * line, struct Mesurment * mesurment){
 
     char * p = line;
     char * virgule = NULL;
-    int year, month, day, hour;
+    int year = 0;
+    int month = 0;
+    int day = 0;
+    int hour = 0;
     for(int i = 0; i < 17; i++){
         virgule = strchr(p, ',');
         if (virgule == NULL){
@@ -127,7 +130,7 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
     FILE *file = fopen(FileName, "w");
 
     if(file == NULL) {
-        printf("Erreur lors de la creation du fichier\n");
+        printf("Error creating file\n");
         return -1;
     }
 
@@ -149,40 +152,32 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
 
     fclose(file);
 
-    printf("Fichier %s cree avec succes !\n", FileName);
+    printf("File %s sucessfully created\n", FileName);
 
     return 1;
 }
 
 int main(){
-    printf("debut du programme\n");
+    printf("program started\n");
 
     //Choose the station you want to work on here
     char* station_name ="Wanliu.csv";
     
     struct Mesurment * table = malloc(MAX_TABLE_LENGTH * sizeof(struct Mesurment));
 
-    if (table == NULL) {
-        printf("Erreur d'allocation memoire\n");
-        return 1;
-    }
-
 
     int nbData = ReadFile(station_name, table, MAX_TABLE_LENGTH);  
 
-        
-
-    printf("Nombre de mesures : %d\n", nbData);
 
     
     if (nbData >= 0) {
     printf("Number of measurements: %d\n", nbData);
-    WriteFile("data/PM25.csv", table, nbData);
+    WriteFile("results/PM25.csv", table, nbData);
     }
 
     int nbafficher = 100;
     if (nbData < nbafficher) nbafficher = nbData;
-    printf("Premieres mesures de %s :\n", station_name);
+    printf("First measurements of %s :\n", station_name);
     
     showMesurment(table);
            
@@ -190,4 +185,4 @@ int main(){
     free(table);
     return 0;
     
-    }   
+    }  

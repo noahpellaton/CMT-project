@@ -1,0 +1,53 @@
+# configuration
+set -e
+cd "$(dirname "$0")"
+
+echo "removing old results..."
+#rm -f results/*
+#rm -f visualizations/*
+MATLAB="C:/Users/Noah/Programm/bin/matlab.cmd"
+
+# 1. Option 1: pass data through files
+
+
+#error if MATLAB is not found
+
+if [[ ! -f "$MATLAB" ]]; then
+    echo "ERROR: MATLAB was not found at:"
+    echo "$MATLAB"
+    echo "Please check your MATLAB installation path."
+    exit 1
+fi
+
+# error if the c files have not been compiled
+if [[ ! -f "data_processor.exe" || ! -f "AQI.exe" ]]; then
+    echo "ERROR: C programs have not been compiled."
+    echo "Please run the compile.sh script first."
+    exit 1
+fi
+# execute ARIMA model in MATLAB $
+./data_processor.exe
+
+echo "define arima values"
+"$MATLAB" -batch "run('code/define_ARIMA_values.m')"
+
+echo "Visualizing seasonal trend and temperature"
+"$MATLAB" -batch "run('code/seasonal_trend_temperature.m')"
+
+echo "Separating data into training and testing sets"
+"$MATLAB" -batch "run('code/date_setting.m')"
+
+echo "Running the ARIMA model"
+"$MATLAB" -batch  "run('code/model_ARIMA.m')"
+
+echo "Defining variables for the forest model"
+"$MATLAB" -batch "run('code/define_forest_values.m')"
+
+echo "Running the forest model"
+"$MATLAB" -batch "run('code/forest_model.m')"
+# calcule AQI values for both models
+./AQI.exe
+
+
+echo "Comparing results"
+"$MATLAB" -batch "run('code/compare_models.m')"
