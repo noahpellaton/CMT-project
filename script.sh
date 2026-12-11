@@ -3,8 +3,8 @@ set -e
 cd "$(dirname "$0")"
 
 echo "removing old results..."
-#rm -f results/*
-#rm -f visualizations/*
+rm -f results/*
+rm -f visualizations/*
 MATLAB="C:/Users/Noah/Programm/bin/matlab.cmd"
 
 # 1. Option 1: pass data through files
@@ -30,11 +30,12 @@ fi
 
 PROJECT_DIR="$(pwd -W)" 
 
+
 echo "define arima values"
 "$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/define_ARIMA_values.m')"
 
 echo "Visualizing seasonal trend and temperature"
-"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/seasonal_trend_temperature.m')"
+"$MATLAB" -batch "cd('$PROJECT_DIR'); addpath('code'); run('code/seasonal_trend_temperature.m')"
 
 echo "Separating data into training and testing sets"
 "$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/date_setting.m')"
@@ -42,14 +43,16 @@ echo "Separating data into training and testing sets"
 echo "Running the ARIMA model"
 "$MATLAB" -batch  "cd('$PROJECT_DIR'); run('code/model_ARIMA.m')"
 
-echo "Defining variables for the forest model"
+echo "Defining variables for the Random Forest Regression model"
 "$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/define_forest_values.m')"
 
-echo "Running the forest model"
+echo "Running the Random Forest regression model"
 "$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/forest_model.m')"
-# calcule AQI values for both models
+echo "Calculating AQI values for both models"
 ./AQI.exe
 
 
 echo "Comparing results"
-"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/compare_models.m')"
+"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/models_comparison.m')"
+
+echo "you can view the results in the 'results' folder and visualizations in the 'visualizations' folder"

@@ -1,6 +1,7 @@
 %% set target and train end date
 
-load("Variable_ARIMA.mat");
+project_dir = fileparts(fileparts(mfilename("fullpath")));
+load(fullfile(project_dir,"Variable_ARIMA.mat"));
 
 train_end_date = datetime(2016,7,1,22,0,0);
 
@@ -16,4 +17,4 @@ test_idx = target_dates >= train_end_date;
 dates_test = target_dates(test_idx);
 
 
-save("dates_separation.mat");
+save(fullfile(project_dir,"dates_separation.mat"));

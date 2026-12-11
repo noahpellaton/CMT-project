@@ -1,5 +1,7 @@
 function define_AQI_value(forecasted_concentrations, mesure_concentrations, dates, model)
-  
+    
+    project_dir = fileparts(fileparts(mfilename("fullpath")));
+
     AQI_Breakpoints = [0 50;51 100;101 150;151 200; 201 300;301 400; 401 500];
 
     concentration_limits = [0 12; 12.1 35.4; 35.5 55.4; 55.5 150.4; 150.5 250.4; 250.5 350.4; 350.5 500.4];
@@ -17,7 +19,7 @@ function define_AQI_value(forecasted_concentrations, mesure_concentrations, date
         if i <= 19
             past_concentrations = mesure_concentrations(1:i);
             futur_concentrations = forecasted_concentrations(i+1:i+5);
-            total = [past_concentrations ;futur_concentrations ]
+            total = [past_concentrations ;futur_concentrations ];
             concentration_means(i) = mean(total, "omitnan");
         
         elseif i > length(forecasted_concentrations) - 5
@@ -53,15 +55,13 @@ function define_AQI_value(forecasted_concentrations, mesure_concentrations, date
 
 
     end
-    % you will recieve a prompt asking you to create a new file, accept it
+    % you will receive a prompt asking you to create a new file, accept it
     if model == "ARIMA"
-        edit results/AQI_parameters_ARIMA.csv
         AQI_table = table(dates,I_high,I_low,C_high, C_low, concentration_means,...
             VariableNames = ["date", "I_high", "I_low", "C_high", "C_low", "Mean_24h"]);
-        writetable(AQI_table, "results/AQI_parameters_ARIMA.csv");
+        writetable(AQI_table, fullfile(project_dir, "results", "AQI_parameters_ARIMA.csv"));
     elseif model == "Random_forest"
-        edit results/AQI_parameters_forest.csv
         AQI_table = table(dates,I_high,I_low,C_high, C_low, concentration_means,...
             VariableNames = ["date", "I_high", "I_low", "C_high", "C_low", "Mean_24h"]);
-        writetable(AQI_table, "results/AQI_parameters_forest.csv");  
+        writetable(AQI_table, fullfile(project_dir, "results", "AQI_parameters_forest.csv"));  
     end

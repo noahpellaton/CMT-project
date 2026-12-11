@@ -1,7 +1,9 @@
 %[text] # variable determinant
 clear;
 clc;
-data = readtable("data/Aotizhongxin.csv"); %[output:25c57ec4]
+project_dir = fileparts(fileparts(mfilename("fullpath")));
+
+data = readtable(fullfile(project_dir,"data", "Aotizhongxin.csv")); %[output:25c57ec4]
 
 year = data.year;
 month = data.month;
@@ -29,7 +31,7 @@ Rain = data.RAIN;
 %Rain = Rain(valid_rows);
 
 
-save("variable_forest_model.mat")
+save(fullfile(project_dir,"variable_forest_model.mat"));
 
 %[appendix]{"version":"1.0"}
 %---
