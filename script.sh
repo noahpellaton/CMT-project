@@ -28,26 +28,28 @@ fi
 # execute ARIMA model in MATLAB $
 ./data_processor.exe
 
+PROJECT_DIR="$(pwd -W)" 
+
 echo "define arima values"
-"$MATLAB" -batch "run('code/define_ARIMA_values.m')"
+"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/define_ARIMA_values.m')"
 
 echo "Visualizing seasonal trend and temperature"
-"$MATLAB" -batch "run('code/seasonal_trend_temperature.m')"
+"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/seasonal_trend_temperature.m')"
 
 echo "Separating data into training and testing sets"
-"$MATLAB" -batch "run('code/date_setting.m')"
+"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/date_setting.m')"
 
 echo "Running the ARIMA model"
-"$MATLAB" -batch  "run('code/model_ARIMA.m')"
+"$MATLAB" -batch  "cd('$PROJECT_DIR'); run('code/model_ARIMA.m')"
 
 echo "Defining variables for the forest model"
-"$MATLAB" -batch "run('code/define_forest_values.m')"
+"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/define_forest_values.m')"
 
 echo "Running the forest model"
-"$MATLAB" -batch "run('code/forest_model.m')"
+"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/forest_model.m')"
 # calcule AQI values for both models
 ./AQI.exe
 
 
 echo "Comparing results"
-"$MATLAB" -batch "run('code/compare_models.m')"
+"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/compare_models.m')"

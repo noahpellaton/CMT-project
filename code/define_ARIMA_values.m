@@ -1,7 +1,10 @@
 %[text] # define variable for ARIMA model
 clear;
 clc;
-project_dir = fileparts(fileparts(mfilename("fullpath")));
+
+fprintf("Le path run est : ")
+disp(pwd) %[output:1d4cc1ef]
+project_dir = fileparts(fileparts(which("fullpath")));
 data = readtable(fullfile(project_dir, "results", "PM25.csv"));
 
 PM25_concentration = data.PM25;
@@ -22,5 +25,8 @@ save("Variable_ARIMA.mat");
 %[appendix]{"version":"1.0"}
 %---
 %[metadata:view]
-%   data: {"layout":"onright","rightPanelPercent":19.4}
+%   data: {"layout":"onright","rightPanelPercent":43.8}
+%---
+%[output:1d4cc1ef]
+%   data: {"dataType":"text","outputData":{"text":"C:\\Users\\Noah\\OneDrive - epfl.ch\\ctm\\CTM ba3\\projet\\CMT-project\n","truncated":false}}
 %---
