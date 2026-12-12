@@ -1,4 +1,4 @@
-s% comparison of the two models
+% comparison of the two models
 
 project_dir = fileparts(fileparts(mfilename("fullpath")));
 ARIMA = readtable(fullfile(project_dir, "results", "AQI_ARIMA.csv"));

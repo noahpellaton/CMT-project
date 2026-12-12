@@ -53,6 +53,6 @@ echo "Calculating AQI values for both models"
 
 
 echo "Comparing results"
-"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/models_comparison.m')"
+"$MATLAB" -batch "cd('$PROJECT_DIR'); eval(fileread('code/comparison.m'))"
 
 echo "you can view the results in the 'results' folder and visualizations in the 'visualizations' folder"
