@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 
 echo "removing old results..."
 rm -f results/*
-rm -f visualizations/*
+rm -f visualisation/*
 MATLAB="C:/Users/Noah/Programm/bin/matlab.cmd"
 
 # 1. Option 1: pass data through files
@@ -53,6 +53,6 @@ echo "Calculating AQI values for both models"
 
 
 echo "Comparing results"
-"$MATLAB" -batch "cd('$PROJECT_DIR'); eval(fileread('code/comparison.m'))"
+"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/comparison.m')"
 
 echo "you can view the results in the 'results' folder and visualizations in the 'visualizations' folder"
