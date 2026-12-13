@@ -14,15 +14,17 @@ Random_forest_dates = random_forest.date;
 % plot to see the difference between the two models
 
 
-plot(ARIMA_dates, ARIMA_AQI, 'LineWidth', 1.5);
+plot(ARIMA_dates, ARIMA_AQI, "LineWidth", 1.5);
 hold on;
 plot(Random_forest_dates, Random_forest_AQI, 'LineWidth', 1.5);
-legend("ARIMA", "Random Forest", "Location", "best");
+legend("ARIMA", "RFR", "Location", "best");
 xlabel("Date");
 ylabel("AQI");
 grid on;
-saveas(gcf, fullfile(project_dir, "visualisation", "AQI_model_comparisons"));
+saveas(gcf, fullfile(project_dir, "visualization", "AQI_model_comparisons.pdf"));
+hold off
 % correlation
+
 
 
 % find common dates 

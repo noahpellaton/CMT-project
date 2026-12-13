@@ -86,13 +86,11 @@ int Write_file(char *FileName, struct AQI_parameters *table, int nbData) {
         return -1;
     }
 
-    // En-tête du fichier CSV
+    // header of the CSV file
     fprintf(file, "date, AQI\n");
 
     for(int i = 0; i < nbData; i++) {
-        printf("Writing data for date: %s, AQI: %.2f\n", table[i].date, table[i].AQI);
-        // On ignore les valeurs manquantes
-
+        
             fprintf(file, "%s,%.2f\n",
                     table[i].date,
                     table[i].AQI);
@@ -100,7 +98,7 @@ int Write_file(char *FileName, struct AQI_parameters *table, int nbData) {
 
     fclose(file);
 
-    printf("Fichier %s cree avec succes !\n", FileName);
+    printf("File %s created successfully!\n", FileName);
 
     return 1;
 }

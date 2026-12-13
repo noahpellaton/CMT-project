@@ -31,7 +31,7 @@ fi
 PROJECT_DIR="$(pwd -W)" 
 
 
-echo "define arima values"
+echo "defining variable needed for the ARIMA model"
 "$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/define_ARIMA_values.m')"
 
 echo "Visualizing seasonal trend and temperature"
@@ -44,10 +44,10 @@ echo "Running the ARIMA model"
 "$MATLAB" -batch  "cd('$PROJECT_DIR'); run('code/model_ARIMA.m')"
 
 echo "Defining variables for the Random Forest Regression model"
-"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/define_forest_values.m')"
+"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/define_RFR_values.m')"
 
 echo "Running the Random Forest regression model"
-"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/forest_model.m')"
+"$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/RFR_model.m')"
 echo "Calculating AQI values for both models"
 ./AQI.exe
 
