@@ -35,7 +35,7 @@ for i = 1 : n_test
         y_temp = y_forecast;
         e_temp = 0; %future error is unknown
     end
-    forecasted_concentration(i+5) = y_forecast;
+    forecasted_concentration(i+ hours) = y_forecast;
     y_actual = concentration_valid(n_train + i);
     e_new = y_actual - y_forecast;
     y_last_value = y_actual;
@@ -66,7 +66,7 @@ xlabel("Time");
 
 ylabel("PM2.5 concentration (µg/m³)");
 grid on
-saveas(gcf, fullfile(project_dir, "visualisation", "PM2.5_ARIMA_model.pdf"));
+saveas(gcf, fullfile(project_dir, "visualization", "PM2.5_ARIMA_model.pdf"));
 hold off
 
 %Test
@@ -102,11 +102,13 @@ end
 fprintf("best dephasag: %d heures\n",lags(idx));
 fprintf("maximal correlation: %.3f\n",best_corr);
 
+
+correlation_t0 = correlations(16)
 figure;
-plot(lags,correlations,'go-');
-xlabel('Décalage (heures)');
-ylabel('Corrélation');
-title('Recherche du décalage temporel');
+plot(lags,correlations,"go-");
+xlabel("lag (hours)");
+ylabel("Correlation");
+title("Temporal shift ARIMA");
 grid on;
-saveas(gcf, fullfile(project_dir,"visualisation", "correlation_ARIMA_model.pdf"));
+saveas(gcf, fullfile(project_dir,"visualization", "correlation_ARIMA_model.pdf"));
    

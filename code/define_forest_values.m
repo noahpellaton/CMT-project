@@ -1,9 +1,11 @@
-%[text] # variable determinant
+%[text] # variable attribution 
 clear;
 clc;
 project_dir = fileparts(fileparts(mfilename("fullpath")));
 
-data = readtable(fullfile(project_dir,"data", "Aotizhongxin.csv")); %[output:25c57ec4]
+% we use directly the unprocessed csv file since we take into account
+% almost all the parameters we have.
+data = readtable(fullfile(project_dir,"data", "Dongsi.csv")); %[output:89aebd3d]
 
 year = data.year;
 month = data.month;
@@ -20,16 +22,6 @@ Wind_speed = data.WSPM;
 Pressure = data.PRES;
 Rain = data.RAIN;
 
-% a enlever si on arrive à eviter les problèmes de nan 
-%valid_rows = ~isnat(date) & ~isnan(PM25) & ~isnan(PM10);
-%date = date(valid_rows);
-%PM25 = PM25(valid_rows);
-%PM10 = PM10(valid_rows);
-%Temperature = Temperature(valid_rows);
-%Wind_speed = Wind_speed(valid_rows);
-%Pressure = Pressure(valid_rows);
-%Rain = Rain(valid_rows);
-
 
 save(fullfile(project_dir,"variable_forest_model.mat"));
 
@@ -38,6 +30,6 @@ save(fullfile(project_dir,"variable_forest_model.mat"));
 %[metadata:view]
 %   data: {"layout":"onright","rightPanelPercent":16.5}
 %---
-%[output:25c57ec4]
-%   data: {"dataType":"warning","outputData":{"text":"Warning: Column headers from the file were modified to make them valid MATLAB identifiers before creating variable names for the table. The original column headers are saved in the VariableDescriptions property.\nSet 'VariableNamingRule' to 'preserve' to use the original column headers as table variable names."}}
+%[output:89aebd3d]
+%   data: {"dataType":"error","outputData":{"errorType":"runtime","text":"Error using <a href=\"matlab:matlab.lang.internal.introspective.errorDocCallback('readtable', 'C:\\Users\\Noah\\OneDrive - epfl.ch\\ctm\\CTM ba3\\toolbox\\matlab\\io\\tabular\\iofun\\readtable.m', 22)\" style=\"font-weight:bold\">readtable<\/a> (<a href=\"matlab: opentoline('C:\\Users\\Noah\\OneDrive - epfl.ch\\ctm\\CTM ba3\\toolbox\\matlab\\io\\tabular\\iofun\\readtable.m',22,0)\">line 22<\/a>)\nUnable to find or open 'C:\\Users\\Noah\\AppData\\Local\\Temp\\data\\Dongsi.csv'. Check the path and filename or file permissions."}}
 %---

@@ -96,7 +96,7 @@ int ReadLine(char * line, struct Mesurment * mesurment){
 
 int ReadFile(char * FileName, struct Mesurment * table, int longueur){
     // read file
-    printf("FICHIER OUVERT\n"); //test to chech that the file is open 
+    printf("FILE OPENED\n"); //test to chech that the file is open 
     char path[1024]; 
     snprintf(path,sizeof(path),"data/%s", FileName);
     FILE * file = fopen(path,"r");
@@ -160,8 +160,8 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
 int main(){
     printf("program started\n");
 
-    //Choose the station you want to work on here
-    char* station_name ="Wanliu.csv";
+    //Choose the station you want to work on here. You should also change it in the 
+    char* station_name ="Dongsi.csv";
     
     struct Mesurment * table = malloc(MAX_TABLE_LENGTH * sizeof(struct Mesurment));
 

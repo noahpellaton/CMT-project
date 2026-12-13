@@ -5,10 +5,13 @@ project_dir = fileparts(fileparts(mfilename("fullpath")));
 
 load(fullfile(project_dir,"variable_forest_model.mat"));
 
+% for the best results possible , we give the model many variable.
+% At the end of this program, we plot a histogram with the importance
+% each variable takes 
 PM25_lag_1h = [NaN; PM25(1:end-1)];
 PM25_lag_3h = [NaN(3,1); PM25(1:end-3)];
 PM25_lag_6h = [NaN(6,1); PM25(1:end-6)];
-PM25_lag_10h = [NaN(10,1); PM25(1:end-10)];
+
 
 PM10_lag_1h = [NaN; PM10(1:end-1)];
 PM10_lag_3h = [NaN(3,1); PM10(1:end-3)];
@@ -22,10 +25,14 @@ PM25_std_6h = movstd(PM25, [5 0], "omitnan");
 PM25_mean_6h = movmean(PM25, [5 0], "omitnan");
 
 Table = table(dates, PM25, PM25_lag_1h, PM25_lag_3h, PM25_std_6h,...
-    PM25_lag_6h, PM25_lag_10h, PM25_mean_6h, PM25_changes_1h, PM25_changes_3h, ...
+    PM25_lag_6h, PM25_mean_6h, PM25_changes_1h, PM25_changes_3h, ...
     PM10, PM10_lag_1h, PM10_lag_3h, PM10_lag_6h, PM10_change_3h,...
     Temperature, Wind_speed, Rain, Pressure);
+
 %Training our model
+
+
+% should be the same as the  file "date_setting.m" but we use the RF values
 train_end_date = datetime(2016,7,1,22,0,0);
 
 % the target is the PM2.5 concentration in 5h
@@ -50,7 +57,7 @@ PM25_test = target(test_idx);
 % cycle 
 peak_threshold = prctile(PM25_train, 90); 
 weights = ones(size(PM25_train)); 
-weights(PM25_train >= peak_threshold) = 3; % giving more wheight to picks  
+weights(PM25_train >= peak_threshold) = 3; % giving more weight to picks  
 
 PM25_increase = PM25_train - PM25(train_idx);
 increase_threshold = 20;
@@ -78,8 +85,7 @@ legend("Observed PM2.5", "Forecasted PM2.5")
 xlabel("Date");
 ylabel("PM2.5 concentration (µg/m³)");
 grid on;
-
-saveas(gcf, fullfile(project_dir, "visualisation", "PM2.5_Random_Forest_model.pdf"));
+saveas(gcf, fullfile(project_dir, "visualization", "PM2.5_Random_Forest_model.pdf"));
 %test
 % first, we test the lag in the predicted values
 max_lag = 15;
@@ -108,17 +114,18 @@ for i = 1:length(lags)
 end
 
 [best_corr,idx] = max(correlations);
+correlation_t0 = correlations(16)
 
 fprintf("Best lag: %d hours\n",lags(idx));
 fprintf("maximal correlation  : %.3f\n",best_corr);
 
 figure;
 plot(lags,correlations,"go-");
-xlabel("lag (hours");
-ylabel("Corrélation");
-title("Temporal lag");
+xlabel("lag (hours)");
+ylabel("Correlation");
+title("Temporal shift RFR");
 grid on;
-saveas(gcf, fullfile(project_dir, "visualisation", "correlation_forest_model.pdf"));
+saveas(gcf, fullfile(project_dir, "visualization", "correlation_forest_model.pdf"));
 
 % then we compute the weight of each components of the model 
 
@@ -134,4 +141,20 @@ xticks(1:numel(importance));
 xticklabels(X_train.Properties.VariableNames);
 xtickangle(45);
 grid on;
-saveas(gcf, fullfile(project_dir, "visualisation", "Random_forest_predictor_importance.pdf"));
+saveas(gcf, fullfile(project_dir, "visualization", "Random_forest_predictor_importance.pdf"));
+
+% computing statistical metrics 
+residual = PM25_test - forecasted_PM25_5h ;
+RMSE = sqrt(mean(residual.^2, "omitnan"));
+MAE = mean(abs(residual), "omitnan");
+R2 = 1 - sum(residual.^2, "omitnan") / ...
+    sum((PM25_test - mean(PM25_test, "omitnan")).^2, "omitnan");
+
+
+% saving the statistical metrics in a result file
+metricsFile = fullfile(project_dir, "results", "RFR_statistical_metrics.txt");
+fid = fopen(metricsFile, "w");
+
+fprintf(fid, "Statistical metrics for Random Forest Regression model\n");
+fprintf(fid, "RMSE: %.4f\nMAE: %.4f\nR2: %.4f\n", RMSE, MAE, R2);
+fclose(fid);

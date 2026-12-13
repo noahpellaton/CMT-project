@@ -130,7 +130,6 @@ int main(){
 
 
     for(int i = 0; i < nb_data_forest; i++){
-        printf("ca marche !\n");
         table_forest[i].AQI = AQI_calculator(
             table_forest[i].I_high,
             table_forest[i].I_low, 
