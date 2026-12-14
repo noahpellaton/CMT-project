@@ -5,6 +5,8 @@ cd "$(dirname "$0")"
 echo "removing old results..."
 rm -f results/*
 rm -f visualisation/*
+
+# enter your own MATLAB installation path here 
 MATLAB="C:/Users/Noah/Programm/bin/matlab.cmd"
 
 # 1. Option 1: pass data through files
