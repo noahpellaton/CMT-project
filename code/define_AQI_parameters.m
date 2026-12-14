@@ -60,8 +60,8 @@ function define_AQI_value(forecasted_concentrations, mesure_concentrations, date
         AQI_table = table(dates,I_high,I_low,C_high, C_low, concentration_means,...
             VariableNames = ["date", "I_high", "I_low", "C_high", "C_low", "Mean_24h"]);
         writetable(AQI_table, fullfile(project_dir, "results", "AQI_parameters_ARIMA.csv"));
-    elseif model == "Random_forest"
+    elseif model == "RFR"
         AQI_table = table(dates,I_high,I_low,C_high, C_low, concentration_means,...
             VariableNames = ["date", "I_high", "I_low", "C_high", "C_low", "Mean_24h"]);
-        writetable(AQI_table, fullfile(project_dir, "results", "AQI_parameters_forest.csv"));  
+        writetable(AQI_table, fullfile(project_dir, "results", "AQI_parameters_RFR.csv"));  
     end
