@@ -31,6 +31,11 @@ The program works for one station at a time. To change station, two minor change
 
     2. In "code/define_RFR_values.m" replace the current csv file used for the variable "data" with the file of the desired station.
 
+MATLAB toolboxes you must install:
+
+    - Econometrics Toolbox
+    - Statiscics and Machine Learning Toolbox 
+
 
 ## Project Structure
 "data/" contains the input data.
@@ -67,7 +72,32 @@ we have 12 imput files for the 12 air monitoring stations located in/near Beijin
     - save the desired columns in a csv file : "data/PM25.csv"
 
 
-"code/define_ARIMA_values.m" uses "PM25.csv 
+"code/define_ARIMA_values.m": 
+    -uses "data/PM25.csv" to define different variables of interest for the forecasting with ARIMA.
+    - saves them in "Variable_ARIMA.mat". 
+
+"code/seasonal_trend_temperature.m":
+    -uses "data/PM25.csv" and "Variabl_ARMIMA.mat" to visualize monthly trends. 
+
+    - computes the visualization of PM2.5 concentration as a function of temperatures. 
+
+    - saves graphics in "visualization/PM25_by_month.pdf" and "visualization/Temperature_vs_concentrations.pdf"
+
+"code/date_setting.m": 
+    - separate the dates into a training set and a test set for ARIMA. you can change the forecast starting point here. It should be the same as "train_end_date" in "code/RFR_model.m"
+
+"code/model_ARIMA.m:
+    - calculates the parameters of ARIMA (c, e, phi and theta) based on the training set.
+
+    - apply the model to the test set, prediction 5 hours ahead each hour.
+
+    - plot the PM2.5 concentrations as a function of time, saved in "visualization/PM2.5_ARIMA.pdf" 
+
+    - calculates the maximal correlation and the best lag. A lag of 0 hours would be that the model forecasts the concentration right on the spot. the graphic is saved in "visualization/correlation_ARIMA_model.pdf".
+
+"code/define_RFR_values.m":
+    - uses 
+
 
 
 ### Output files

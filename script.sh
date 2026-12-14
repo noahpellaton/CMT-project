@@ -7,7 +7,7 @@ rm -f results/*
 rm -f visualization/*
 
 # enter your own MATLAB installation path here 
-MATLAB="C:\Program Files\MATLAB\R2026a\bin\matlab.exe"
+MATLAB="C:/Users/Noah/Programm/bin/matlab.cmd"
 
 # 1. Option 1: pass data through files
 
@@ -22,13 +22,13 @@ if [[ ! -f "$MATLAB" ]]; then
 fi
 
 # error if the c files have not been compiled
-if [[ ! -f "data_processor.exe" || ! -f "AQI.exe" ]]; then
+if [[ ! -f "bin/data_processor.exe" || ! -f "bin/AQI.exe" ]]; then
     echo "ERROR: C programs have not been compiled."
     echo "Please run the compile.sh script first."
     exit 1
 fi
 # execute ARIMA model in MATLAB $
-./data_processor.exe
+./bin/data_processor.exe
 
 PROJECT_DIR="$(pwd -W)" 
 
@@ -51,7 +51,7 @@ echo "Defining variables for the Random Forest Regression model"
 echo "Running the Random Forest regression model"
 "$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/RFR_model.m')"
 echo "Calculating AQI values for both models"
-./AQI.exe
+./bin/AQI.exe
 
 
 echo "Comparing results"

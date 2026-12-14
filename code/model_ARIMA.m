@@ -1,5 +1,6 @@
 clear;
 clc;
+ver
 project_dir = fileparts(fileparts(mfilename("fullpath")));
 load(fullfile(project_dir,"Variable_ARIMA.mat"));
 load(fullfile(project_dir,"dates_separation.mat"));
@@ -69,7 +70,7 @@ grid on
 saveas(gcf, fullfile(project_dir, "visualization", "PM2.5_ARIMA_model.pdf"));
 hold off
 
-%Test
+%%Test
 %compute correlation between test and forecasted concentration
 
 max_lag = 15;
