@@ -14,7 +14,7 @@ ylim([0 500]);
 xticklabels({'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun','Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'});
 grid on
 
-saveas(gcf, fullfile(project_dir, "visualization", "PM25_by_month.pdf"));
+saveas(gcf, fullfile(project_dir, "visualization", "PM2.5_by_month.pdf"));
 
 % Temperature dependence 
 Temperature_valid = Temperatures(valid);

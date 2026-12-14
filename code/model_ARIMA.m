@@ -46,7 +46,7 @@ forecasted_dates = [dates_test;NaT(5,1)];
 test_concentration = [test_concentration ; NaN(5,1)];
 save(fullfile(project_dir,"Variable_ARIMA.mat"), "estimate_Model1", "train_concentration", "-append" );
 %Computing AQI values & create file
-define_AQI_value(forecasted_concentration,test_concentration,forecasted_dates, "ARIMA");
+define_AQI_parameters(forecasted_concentration,test_concentration,forecasted_dates, "ARIMA");
 
 % create file with forecasted value 
 

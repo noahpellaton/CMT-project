@@ -2,7 +2,7 @@
 
 project_dir = fileparts(fileparts(mfilename("fullpath")));
 ARIMA = readtable(fullfile(project_dir, "results", "AQI_ARIMA.csv"));
-random_forest = readtable(fullfile(project_dir, "results","AQI_forest.csv"));
+random_forest = readtable(fullfile(project_dir, "results","AQI_RFR.csv"));
 
 ARIMA_AQI = ARIMA.AQI ;
 Random_forest_AQI = random_forest.AQI;
@@ -21,7 +21,7 @@ legend("ARIMA", "Random Forest", "Location", "best");
 xlabel("Date");
 ylabel("AQI");
 grid on;
-saveas(gcf, fullfile(project_dir, "visualization", "AQI_model_comparisons"));
+saveas(gcf, fullfile(project_dir, "visualization", "AQI_model_comparison.pdf"));
 % correlation
 
 
@@ -70,7 +70,7 @@ for i = 1 : size_forest
 end
 
 random_forest.label = forest_AQI_label;
-writetable(random_forest,fullfile(project_dir, "results","AQI_forest.csv"));
+writetable(random_forest,fullfile(project_dir, "results","AQI_RFR.csv"));
 
 % set alarm for ARIMA 
 
@@ -100,7 +100,7 @@ Alarm_ARIMA = Alarm_ARIMA(sort_idx_ARIMA);
 
 Table_ARIMA = table(high_pollution_dates_ARIMA, Alarm_ARIMA, ...
     VariableNames =["date", "alarm"]);
-writetable(Table_ARIMA, fullfile(project_dir,"results","high_pollution_ARIMA.csv"));
+writetable(Table_ARIMA, fullfile(project_dir,"results","Alarm_ARIMA.csv"));
 
 % Set alarm for Random Forest regression
 
@@ -129,4 +129,4 @@ Alarm_RF = Alarm_RF(sort_idx_RF);
 
 Table_RF = table(high_pollution_dates_RF, Alarm_RF, ...
     VariableNames =["date", "alarm"]);
-writetable(Table_RF, fullfile(project_dir,"results","high_pollution_RF.csv"));
+writetable(Table_RF, fullfile(project_dir,"results","Alarm_RFR.csv"));

@@ -56,48 +56,98 @@ We have 12 input files for the 12 air monitoring stations located in/near Beijin
 
 we have 12 imput files for the 12 air monitoring stations located in/near Beijing. Each contains various air parameters, over a four year period :
 
-"data/{station_name}.csv" one datafile for each station.
+### "data/{station_name}.csv": 
+    - one datafile for each station.
 
-"data/PM25.csv" contains only the variable of interest for ARIMA. 
+### "data/PM25.csv" :
+    - contains only the variable of interest for ARIMA. 
 
 ## Code files
 
-"compile.sh" compiles the C files. To run before "script.sh"
+### "compile.sh": 
+    - compiles the C files. To run before "script.sh"
 
-# "script.sh" :
+### "script.sh" :
     - runs all the files of the programm. Replace the path for MATLAB with your the MATLAB path of your own PC.
 
-# "code/data_processor.c":
+### "code/data_processor.c":
     -selects the station you want to work on.
     -process the data to keep only the columns of interest for ARIMA.
     - save the desired columns in a csv file : "data/PM25.csv"
 
 
-# "code/define_ARIMA_values.m": 
+### "code/define_ARIMA_values.m": 
     -uses "data/PM25.csv" to define different variables of interest for the forecasting with ARIMA.
     - saves them in "Variable_ARIMA.mat". 
 
-# "code/seasonal_trend_temperature.m":
+### "code/seasonal_trend_temperature.m":
     - uses "data/PM25.csv" and "Variabl_ARMIMA.mat" to visualize monthly trends. 
 
     - computes the visualization of PM2.5 concentration as a function of temperatures. 
 
-    - saves graphics in "visualization/PM25_by_month.pdf" and "visualization/Temperature_vs_concentrations.pdf"
+    - saves graphics in "visualization/PM2.5_by_month.pdf" and "visualization/Temperature_vs_concentrations.pdf"
 
-# "code/date_setting.m": 
+### "code/date_setting.m": 
     - separate the dates into a training set and a test set for ARIMA. you can change the forecast starting point here. It should be the same as "train_end_date" in "code/RFR_model.m"
 
-# "code/model_ARIMA.m:
+### "code/define_AQI_parameters.m:
+    -MATLAB function that calculates the parameters required for the Air Quality Index computation. takes into account the real values of the last 19 hours and the forecasted concentration over the next 5 hours.
+
+### "code/model_ARIMA.m:
     - calculates the parameters of ARIMA (c, e, phi and theta) based on the training set.
 
-    - apply the model to the test set, prediction 5 hours ahead each hour.
+    - apply the model to the test set, predicts 5 hours ahead each hour.
+
+    - computes the parameters used to compute the AQI for ARIMA using the function "code/define_AQI_values.m", and save them in "results/AQI_parameters_ARIMA.csv".
 
     - plot the PM2.5 concentrations as a function of time, saved in "visualization/PM2.5_ARIMA.pdf" 
 
     - calculates the maximal correlation and the best lag. A lag of 0 hours would be that the model forecasts the concentration right on the spot. the graphic is saved in "visualization/correlation_ARIMA_model.pdf".
 
-# "code/define_RFR_values.m":
-    - uses 
+### "code/define_RFR_values.m":
+    - uses one "data/{station_name}.csv" file to determine the variables needed by the RFR model. Save them in "variable_forest_model.mat"
+
+### "code/RFR_model.m":
+    - computes lags and changes in PM2.5 concentration over recent hours variables.
+
+    - uses those variables and the variables from "variable_forest_model.mat" to train a Random forest regression model. We gave more wheight to peaks and rapid increases for better forecasting of unusual situations. 
+
+    - plot the PM2.5 concentrations as a function of time, saved in "visualization/PM2.5_Random_Forest_model.pdf"
+    
+    - computes the parameters used to compute the AQI for ARIMA using the function "code/define_AQI_values.m", and save them in "results/AQI_parameters_RFR.csv".
+
+    - calculates the maximal correlation and the best lag. The graphic is saved in "visualization/correlation_RFR_model.pdf".
+
+    - evaluates the importance of each variables used by the regression model, and save the histogram in "RFR_predictors_importance.pdf".
+
+    - computes the statistical metrics of the model and save them in "results/RFR_statistical_metrics.txt"
+
+### "code/AQI.c":
+
+    - computes the AQI for the results of both models. save the results in "results/AQI_ARIMA.csv" and "results/AQI_RFR.csv"
+
+### "code/comparison.m":
+
+    - compares both AQI results, and plot the diffrences over time, gaphic saved in "visualization/AQI_model_comparison.pdf".
+
+    - calculates correlation between models 
+
+    - set alarm messages and time of the alarm. Saves it in "results/Alarm_ARIMA.csv" and in "results/Alarm_RFR.csv".
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
 
 
 

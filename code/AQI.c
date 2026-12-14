@@ -123,7 +123,7 @@ int main(){
 
     struct AQI_parameters *table_forest = malloc(MAX_TABLE_LENGTH * sizeof(struct AQI_parameters));
 
-    int nb_data_forest = Read_file("AQI_parameters_forest.csv", table_forest, MAX_TABLE_LENGTH);
+    int nb_data_forest = Read_file("AQI_parameters_RFR.csv", table_forest, MAX_TABLE_LENGTH);
 
 
 
@@ -137,7 +137,7 @@ int main(){
     }
 
    
-    Write_file("results/AQI_forest.csv", table_forest, nb_data_forest
+    Write_file("results/AQI_RFR.csv", table_forest, nb_data_forest
     );
 
     free(table_forest);

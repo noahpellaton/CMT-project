@@ -2,7 +2,7 @@
 
 project_dir = fileparts(fileparts(mfilename("fullpath")));
 ARIMA = readtable(fullfile(project_dir, "results", "AQI_ARIMA.csv"));
-random_forest = readtable(fullfile(project_dir, "results","AQI_forest.csv"));
+random_forest = readtable(fullfile(project_dir, "results","AQI_RFR.csv"));
 
 ARIMA_AQI = ARIMA.AQI ;
 Random_forest_AQI = random_forest.AQI;

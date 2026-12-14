@@ -1,4 +1,4 @@
-function define_AQI_value(forecasted_concentrations, mesure_concentrations, dates, model)
+function define_AQI_parameters(forecasted_concentrations, mesure_concentrations, dates, model)
     
     project_dir = fileparts(fileparts(mfilename("fullpath")));
 
