@@ -67,7 +67,7 @@ xlabel("Time");
 
 ylabel("PM2.5 concentration (µg/m³)");
 grid on
-saveas(gcf, fullfile(project_dir, "visualization", "PM2.5_ARIMA_model.pdf"));
+saveas(gcf, fullfile(project_dir, "visualizations", "PM2.5_ARIMA_model.pdf"));
 hold off
 
 %%Test
@@ -95,12 +95,12 @@ for i = 1:length(lags)
         b = forecasted_concentration;
     end
 
-    correlations(i) = corr(a(:),b(:),'Rows','complete');
+    correlations(i) = corr(a(:),b(:),"Rows","complete");
 end
 
 [best_corr,idx] = max(correlations);
 
-fprintf("best dephasag: %d heures\n",lags(idx));
+fprintf("best dephasag: %d hours\n",lags(idx));
 fprintf("maximal correlation: %.3f\n",best_corr);
 
 
@@ -111,5 +111,5 @@ xlabel("lag (hours)");
 ylabel("Correlation");
 title("Temporal shift ARIMA");
 grid on;
-saveas(gcf, fullfile(project_dir,"visualization", "correlation_ARIMA_model.pdf"));
+saveas(gcf, fullfile(project_dir,"visualizations", "correlation_ARIMA_model.pdf"));
    

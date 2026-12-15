@@ -21,7 +21,7 @@ legend("ARIMA", "Random Forest", "Location", "best");
 xlabel("Date");
 ylabel("AQI");
 grid on;
-saveas(gcf, fullfile(project_dir, "visualization", "AQI_model_comparison.pdf"));
+saveas(gcf, fullfile(project_dir, "visualizations", "AQI_model_comparison.pdf"));
 % correlation
 
 

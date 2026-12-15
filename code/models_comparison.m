@@ -21,7 +21,7 @@ legend("ARIMA", "RFR", "Location", "best");
 xlabel("Date");
 ylabel("AQI");
 grid on;
-saveas(gcf, fullfile(project_dir, "visualization", "AQI_model_comparisons.pdf"));
+saveas(gcf, fullfile(project_dir, "visualizations", "AQI_model_comparisons.pdf"));
 hold off
 % correlation
 
