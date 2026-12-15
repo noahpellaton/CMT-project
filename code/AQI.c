@@ -2,8 +2,7 @@
 #include <stdlib.h>
 # define MAX_TABLE_LENGTH 36000
 
-// in this file we compute the Air Quality Index at a given time, to set an alarm if the AQI is > 200 ...
-
+// in this file we compute the Air Quality Index at a given time, to set an alarm if the AQI is > 300
 
 struct AQI_parameters {
     char date[32];
@@ -16,6 +15,7 @@ struct AQI_parameters {
 
 };
 
+// The AQI is calculated using the formula : 
 double AQI_calculator(double I_high,double I_low,double C_high,double C_low,double C){
     double AQI = (I_high - I_low)/(C_high - C_low) * (C - C_low) + I_low;
     return AQI;

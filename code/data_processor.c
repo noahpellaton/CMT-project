@@ -6,7 +6,7 @@
 
 
 double ConvertTime(int year, int month, int day, int hour) {
-    // Time convertiser 
+    // Time converter
     struct tm date = {0};
     date.tm_year = year - 1900;
     date.tm_mon = month - 1;
@@ -23,7 +23,7 @@ double ConvertTime(int year, int month, int day, int hour) {
     return difftime(t, t0) / 3600.0;
 };
 struct Mesurment{
-    // definition of the variable of intrest 
+    // definition of the variable of interest 
     char location[256];
     double PM2_5Concentration;
     double time;
@@ -64,10 +64,10 @@ int ReadLine(char * line, struct Mesurment * mesurment){
         if(i==4){ // find hour 
             hour = atoi(p);
         }
-        if(i==5){// find PM2.5
+        if(i==5){ // find PM2.5 concentration
             mesurment->PM2_5Concentration = atof(p);
         }
-        if (i==11){
+        if (i==11){ // find temperature
             mesurment->temperature = atof(p);
         }
 
@@ -96,7 +96,7 @@ int ReadLine(char * line, struct Mesurment * mesurment){
 
 int ReadFile(char * FileName, struct Mesurment * table, int longueur){
     // read file
-    printf("FILE OPENED\n"); //test to chech that the file is open 
+    printf("FILE OPENED\n"); //test to check that the file is open 
     char path[1024]; 
     snprintf(path,sizeof(path),"data/%s", FileName);
     FILE * file = fopen(path,"r");
@@ -115,7 +115,6 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
     
     while(fgets(buffer, MAX_TABLE_LENGTH, file) != NULL){
         if (n >= longueur) break;
-        // ignore header 
 
         int isok = ReadLine(buffer, &table[n]);
         if (isok) n = n+1;
@@ -134,12 +133,12 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
         return -1;
     }
 
-    // En-tête du fichier CSV
+    // Header of csv file
     fprintf(file, "Time,PM25,Temperature, Month\n");
 
     for(int i = 0; i < nbData; i++) {
 
-        // On ignore les valeurs manquantes
+        // Omitting missing values
         if(table[i].PM2_5Concentration >0) {
 
             fprintf(file, "%.0f,%.2f,%.2f, %d\n",
@@ -160,25 +159,21 @@ int ReadFile(char * FileName, struct Mesurment * table, int longueur){
 int main(){
     printf("program started\n");
 
-    //Choose the station you want to work on here. You should also change it in the 
+    //Choose the station you want to work on here. You must also change it in "code/define_RFR_values.m"
     char* station_name ="Dongsi.csv";
     
     struct Mesurment * table = malloc(MAX_TABLE_LENGTH * sizeof(struct Mesurment));
 
-
     int nbData = ReadFile(station_name, table, MAX_TABLE_LENGTH);  
-
-
     
     if (nbData >= 0) {
     printf("Number of measurements: %d\n", nbData);
     WriteFile("results/PM25.csv", table, nbData);
     }
 
-    int nbafficher = 100;
-    if (nbData < nbafficher) nbafficher = nbData;
     printf("First measurements of %s :\n", station_name);
     
+    // showing the first measurment of the station to check that the data is correct
     showMesurment(table);
            
     

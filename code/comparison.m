@@ -13,7 +13,6 @@ Random_forest_dates = random_forest.date;
 
 % plot to see the difference between the two models
 
-
 plot(ARIMA_dates, ARIMA_AQI, 'LineWidth', 1.5);
 hold on;
 plot(Random_forest_dates, Random_forest_AQI, 'LineWidth', 1.5);
@@ -22,7 +21,6 @@ xlabel("Date");
 ylabel("AQI");
 grid on;
 saveas(gcf, fullfile(project_dir, "visualization", "AQI_model_comparison.pdf"));
-% correlation
 
 
 % find common dates 
@@ -33,7 +31,7 @@ saveas(gcf, fullfile(project_dir, "visualization", "AQI_model_comparison.pdf"));
 ARIMA_AQI_correlation = ARIMA_AQI(idx_ARIMA);
 Random_forest_correlation = Random_forest_AQI(idx_RF);
 
-
+% correlation
 correlation = corr(Random_forest_correlation(:),ARIMA_AQI_correlation(:));
 
 fprintf("number of common dates : %d\n", length(common_dates));
@@ -91,7 +89,7 @@ Alarm_ARIMA = strings(size(high_pollution_dates_ARIMA));
 labels = ARIMA_AQI_label(high_pollution_idx_ARIMA);
 
 Alarm_ARIMA(labels == "Hazardous") = "The air is hazardous. One may go out only if necessary";
-Alarm_ARIMA(labels == "Very hazardous") = "The air is very hazardous. One must not go out if not mendatory, The companies should reduce their emission for the next hours";
+Alarm_ARIMA(labels == "Very hazardous") = "The air is very hazardous. One must not go out if not mandatory, Please reduce emission for the next hours";
 
 [high_pollution_dates_ARIMA, sort_idx_ARIMA] = sort(high_pollution_dates_ARIMA);
 

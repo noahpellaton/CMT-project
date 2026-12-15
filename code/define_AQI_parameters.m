@@ -1,5 +1,5 @@
 function define_AQI_parameters(forecasted_concentrations, mesure_concentrations, dates, model)
-    
+   
     project_dir = fileparts(fileparts(mfilename("fullpath")));
 
     AQI_Breakpoints = [0 50;51 100;101 150;151 200; 201 300;301 400; 401 500];
@@ -55,7 +55,7 @@ function define_AQI_parameters(forecasted_concentrations, mesure_concentrations,
 
 
     end
-    % you will receive a prompt asking you to create a new file, accept it
+    % you may receive a prompt asking you to create a new file, accept it
     if model == "ARIMA"
         AQI_table = table(dates,I_high,I_low,C_high, C_low, concentration_means,...
             VariableNames = ["date", "I_high", "I_low", "C_high", "C_low", "Mean_24h"]);
