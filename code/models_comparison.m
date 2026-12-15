@@ -7,7 +7,8 @@ random_forest = readtable(fullfile(project_dir, "results","AQI_RFR.csv"));
 ARIMA_AQI = ARIMA.AQI ;
 Random_forest_AQI = random_forest.AQI;
 
-
+mean_ARIMA_AQI = mean(ARIMA_AQI)
+mean_RFR_AQI = mean(Random_forest_AQI)
 ARIMA_dates = ARIMA.date;
 Random_forest_dates = random_forest.date;
 

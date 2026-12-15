@@ -123,7 +123,7 @@ we have 12 imput files for the 12 air monitoring stations located in/near Beijin
 
     - computes the AQI for the results of both models. save the results in "results/AQI_ARIMA.csv" and "results/AQI_RFR.csv"
 
-### "code/comparison.m":
+### "code/model_comparison.m":
 
     - compares both AQI results, and plot the diffrences over time, gaphic saved in "visualizations/AQI_model_comparison.pdf".
 
