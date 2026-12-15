@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 
 echo "removing old results..."
 rm -f results/*
-rm -f visualization/*
+rm -f visualizations/*
 
 # enter your own MATLAB installation path here 
 MATLAB="C:/Users/Noah/Programm/bin/matlab.cmd"
@@ -57,4 +57,4 @@ echo "Calculating AQI values for both models"
 echo "Comparing results"
 "$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/comparison.m')"
 
-echo "you can view the results in the 'results' folder and visualizations in the 'visualization' folder"
+echo "you can view the results in the 'results' folder and visualizations in the 'visualizations' folder"

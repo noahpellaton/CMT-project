@@ -74,7 +74,7 @@ define_AQI_parameters(forecasted_PM25_5h, PM25_test, date_test,"RFR")
 % create file with forecasted value 
 Forecast_table = table(date_test, PM25_test, forecasted_PM25_5h, ...
     VariableNames = ["dates", "observed_PM25", "forecasted_PM25_5h"]);
-writetable(Forecast_table, fullfile( project_dir, "results" , "forecasted_PM25_forest_5h.csv"));
+writetable(Forecast_table, fullfile( project_dir, "results" , "forecasted_PM25_RFR_5h.csv"));
 %Plot
 figure;
 plot(date_test, PM25_test, "b-", "LineWidth", 1);
@@ -84,7 +84,7 @@ legend("Observed PM2.5", "Forecasted PM2.5")
 xlabel("Date");
 ylabel("PM2.5 concentration (µg/m³)");
 grid on;
-saveas(gcf, fullfile(project_dir, "visualization", "PM2.5_RFR_model.pdf"));
+saveas(gcf, fullfile(project_dir, "visualizations", "PM2.5_RFR_model.pdf"));
 
 %%test 
 % first, we test the lag in the predicted values
@@ -125,7 +125,7 @@ xlabel("lag (hours)");
 ylabel("Correlation");
 title("Temporal shift RFR");
 grid on;
-saveas(gcf, fullfile(project_dir, "visualization", "correlation_RFR_model.pdf"));
+saveas(gcf, fullfile(project_dir, "visualizations", "correlation_RFR_model.pdf"));
 
 % then we compute the importance of each components of the model 
 
@@ -141,7 +141,7 @@ xticks(1:numel(importance));
 xticklabels(X_train.Properties.VariableNames);
 xtickangle(45);
 grid on;
-saveas(gcf, fullfile(project_dir, "visualization", "RFR_predictors_importance.pdf"));
+saveas(gcf, fullfile(project_dir, "visualizations", "RFR_predictors_importance.pdf"));
 
 % computing statistical metrics 
 residual = PM25_test - forecasted_PM25_5h ;

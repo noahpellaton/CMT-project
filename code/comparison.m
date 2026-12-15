@@ -20,7 +20,12 @@ legend("ARIMA", "Random Forest", "Location", "best");
 xlabel("Date");
 ylabel("AQI");
 grid on;
+<<<<<<< HEAD
 saveas(gcf, fullfile(project_dir, "visualization", "AQI_model_comparison.pdf"));
+=======
+saveas(gcf, fullfile(project_dir, "visualizations", "AQI_model_comparison.pdf"));
+% correlation
+>>>>>>> b578bcafeea3ec71f34c22b5d5df5096665798df
 
 
 % find common dates 
