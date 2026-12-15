@@ -56,7 +56,7 @@ PM25_test = target(test_idx);
 % cycle 
 peak_threshold = prctile(PM25_train, 90); 
 weights = ones(size(PM25_train)); 
-weights(PM25_train >= peak_threshold) = 3; % giving more weight to picks  
+weights(PM25_train >= peak_threshold) = 3; % giving more weight to peaks  
 
 PM25_increase = PM25_train - PM25(train_idx);
 increase_threshold = 20;
@@ -127,7 +127,7 @@ title("Temporal shift RFR");
 grid on;
 saveas(gcf, fullfile(project_dir, "visualizations", "correlation_RFR_model.pdf"));
 
-% then we compute the importance of each components of the model 
+% then we compute the importance of each component of the model 
 
 importance = predictorImportance(Random_forest_model);
 

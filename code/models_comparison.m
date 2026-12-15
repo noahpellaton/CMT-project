@@ -23,8 +23,6 @@ ylabel("AQI");
 grid on;
 saveas(gcf, fullfile(project_dir, "visualizations", "AQI_model_comparisons.pdf"));
 hold off
-% correlation
-
 
 
 % find common dates 
@@ -35,7 +33,7 @@ hold off
 ARIMA_AQI_correlation = ARIMA_AQI(idx_ARIMA);
 Random_forest_correlation = Random_forest_AQI(idx_RF);
 
-
+% correlation
 correlation = corr(Random_forest_correlation(:),ARIMA_AQI_correlation(:));
 
 fprintf("number of common dates : %d\n", length(common_dates));
@@ -93,7 +91,7 @@ Alarm_ARIMA = strings(size(high_pollution_dates_ARIMA));
 labels = ARIMA_AQI_label(high_pollution_idx_ARIMA);
 
 Alarm_ARIMA(labels == "Hazardous") = "The air is hazardous. One may go out only if necessary";
-Alarm_ARIMA(labels == "Very hazardous") = "The air is very hazardous. One must not go out if not mendatory, The companies should reduce their emission for the next hours";
+Alarm_ARIMA(labels == "Very hazardous") = "The air is very hazardous. One must not go out if not mandatory, The companies should reduce their emission for the next hours";
 
 [high_pollution_dates_ARIMA, sort_idx_ARIMA] = sort(high_pollution_dates_ARIMA);
 
@@ -123,7 +121,7 @@ labels_RF = forest_AQI_label(high_pollution_idx_RF);
 
 
 Alarm_RF(labels_RF == "Hazardous") = "The air is hazardous. One may go out only if necessary";
-Alarm_RF(labels_RF == "Very hazardous") = "The air is very hazardous. One must not go out if not mendatory, The companies should reduce their emission for the next hours";
+Alarm_RF(labels_RF == "Very hazardous") = "The air is very hazardous. One must not go out if not mandatory, Please reduce emission for the next hours";
 
 [high_pollution_dates_RF,sort_idx_RF] = sort(high_pollution_dates_RF);
 
