@@ -37,7 +37,7 @@ void showMesurment(struct Mesurment * mesurment){
 }
 
 int ReadLine(char * line, struct Mesurment * mesurment){
-
+    // we based us on sieprog.ch, gps exercice, for the structure of this function.
     char * p = line;
     char * virgule = NULL;
     int year = 0;
@@ -94,8 +94,9 @@ int ReadLine(char * line, struct Mesurment * mesurment){
     return 1;
 }
 
+
 int ReadFile(char * FileName, struct Mesurment * table, int longueur){
-    // read file
+    // read file, we based us on sieprog.ch for the structure of this functuion.
     printf("FILE OPENED\n"); //test to check that the file is open 
     char path[1024]; 
     snprintf(path,sizeof(path),"data/%s", FileName);
