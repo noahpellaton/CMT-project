@@ -5,7 +5,7 @@ project_dir = fileparts(fileparts(mfilename("fullpath")));
 load(fullfile(project_dir,"Variable_ARIMA.mat"));
 
 % visualization of seasonal trend and temperature dependence
-
+figure;
 boxplot(PM25_concentration,Month, "Symbol","");
 xlabel("Month");
 ylabel("PM 2.5 Concentration (μg/m3)");
@@ -37,6 +37,6 @@ title("Temperature vs. PM2.5 concentrations");
 
 xlim([-20 43]);
 ylim([0 600]);
-set(gca, 'FontSize', 12);
+
 
 saveas(gcf, fullfile(project_dir, "visualizations", "Temperature_vs_concentrations.pdf"));

@@ -56,7 +56,8 @@ PM25_test = target(test_idx);
 % cycle 
 peak_threshold = prctile(PM25_train, 90); 
 weights = ones(size(PM25_train)); 
-weights(PM25_train >= peak_threshold) = 3; % giving more weight to peaks  
+weights(PM25_train >= peak_threshold) = 50; % giving more weight to peaks  
+
 
 PM25_increase = PM25_train - PM25(train_idx);
 increase_threshold = 20;

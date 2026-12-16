@@ -2,10 +2,10 @@
 
 clear;
 clc;
-ver
 project_dir = fileparts(fileparts(mfilename("fullpath")));
 load(fullfile(project_dir,"Variable_ARIMA.mat"));
 load(fullfile(project_dir,"dates_separation.mat"));
+
 %separate train and test data
 train_concentration = concentration_valid(train_idx);
 test_concentration = concentration_valid(test_idx);
@@ -13,6 +13,7 @@ test_concentration = concentration_valid(test_idx);
 
 n_test = length(test_concentration);
 n_train = length(train_concentration);
+
 %Computing the model
 Model1 = arima(1,0,1);
 estimate_Model1 = estimate(Model1, train_concentration);
@@ -20,32 +21,42 @@ estimate_Model1 = estimate(Model1, train_concentration);
 [E, ~] = infer(estimate_Model1, train_concentration);
 y_last_value = train_concentration(end);
 e_last_value = E(end);
+
 c = estimate_Model1.Constant
 phi = estimate_Model1.AR{1}
 theta = estimate_Model1.MA{1}
 
 
-hours = 5; % predict 5 hours ahead 
-forecasted_concentration = [NaN(5,1); zeros(n_test,1)];
+num_hours = 5; % predict 5 hours ahead 
+forecasted_concentration = NaN(n_test + num_hours,1);
 
 for i = 1 : n_test
+    y_actual = test_concentration(i);
+
+    % calculate one step ahead error
+    y_one_step = c + phi*y_last_value + theta*e_last_value;
+    e_new = y_actual - y_one_step;
+
+    y_last_value = y_actual;
+    e_last_value = e_new;
+
+    %forecast 5 hours ahead
     y_temp = y_last_value;
     e_temp = e_last_value;
 
-    for j = 1:hours 
+    for j = 1:num_hours 
 
         y_forecast = c + phi*y_temp + theta*e_temp;
         y_temp = y_forecast;
         e_temp = 0; %future error is unknown
     end
-    forecasted_concentration(i+ hours) = y_forecast;
-    y_actual = concentration_valid(n_train + i);
-    e_new = y_actual - y_forecast;
-    y_last_value = y_actual;
-    e_last_value = e_new;
+    % Calculate one-step-ahead prediction error
+
+    forecasted_concentration(i+ num_hours) = y_forecast;
+ 
 end
-forecasted_dates = [dates_test;NaT(5,1)];
-test_concentration = [test_concentration ; NaN(5,1)];
+forecasted_dates = [dates_test; dates_test(end) + hours(1:5)];
+test_concentration = [test_concentration ; NaN(num_hours,1)];
 save(fullfile(project_dir,"Variable_ARIMA.mat"), "estimate_Model1", "train_concentration", "-append" );
 
 %Computing AQI values and create file
