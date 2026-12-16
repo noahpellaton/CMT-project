@@ -38,7 +38,7 @@ Random_forest_correlation = Random_forest_AQI(idx_RF);
 correlation = corr(Random_forest_correlation(:),ARIMA_AQI_correlation(:));
 
 fprintf("number of common dates : %d\n", length(common_dates));
-fprintf("correlation between models : %.3f", correlation);
+fprintf("correlation between models : %.3f\n", correlation);
 
 % assignment of label for AQI
 
@@ -71,7 +71,7 @@ for i = 1 : size_forest
 end
 
 random_forest.label = forest_AQI_label;
-writetable(random_forest,fullfile(project_dir, "results","AQI_forest.csv"));
+writetable(random_forest,fullfile(project_dir, "results","AQI_RFR.csv"));
 
 % set alarm for ARIMA 
 

@@ -37,12 +37,14 @@ train_end_date = datetime(2016,7,1,22,0,0);
 
 % the target is the PM2.5 concentration in 5h
 target = [PM25(6:end); NaN(5,1)]; 
-target_dates = [dates(6:end); NaT(5,1)];
+future_dates = dates(end) + duration(1:5,0,0)';
 
-valid_rows = all(isfinite(Table{:,2:end}),2) & isfinite(target);
+target_dates = [dates(6:end); future_dates];
 
-train_idx = target_dates < train_end_date & valid_rows;
-test_idx = target_dates >= train_end_date & valid_rows;
+%valid_rows = all(isfinite(Table{:,2:end}),2) & isfinite(target);
+
+train_idx = target_dates < train_end_date;
+test_idx = target_dates >= train_end_date;
 
 date_test = target_dates(test_idx);
 
@@ -70,6 +72,8 @@ Random_forest_model = fitrensemble(X_train, PM25_train,...
 
 forecasted_PM25_5h = predict(Random_forest_model,X_test);
 %computing AQI value & creating files 
+
+
 define_AQI_parameters(forecasted_PM25_5h, PM25_test, date_test,"RFR")
 
 % create file with forecasted value 

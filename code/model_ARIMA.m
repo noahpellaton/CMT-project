@@ -55,7 +55,11 @@ for i = 1 : n_test
     forecasted_concentration(i+ num_hours) = y_forecast;
  
 end
-forecasted_dates = [dates_test; dates_test(end) + hours(1:5)];
+
+
+future_dates = dates_test(end) + duration(1:5,0,0)';
+forecasted_dates = [dates_test;future_dates];
+
 test_concentration = [test_concentration ; NaN(num_hours,1)];
 save(fullfile(project_dir,"Variable_ARIMA.mat"), "estimate_Model1", "train_concentration", "-append" );
 
