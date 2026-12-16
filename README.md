@@ -39,17 +39,22 @@ From those, we have access to many parameters values such as the time of the mea
 
 ### "./code/data_processor.c":
     - selects the station you want to work on.
+    
     - process the data to keep only the columns of interest for ARIMA.
+    
     - save the desired columns in a csv file : "data/PM25.csv"
 
 
 ### "./code/define_ARIMA_values.m": 
     - uses "data/PM25.csv" to define different variables of interest for the forecasting with ARIMA.
+   
     - saves them in "Variable_ARIMA.mat". 
 
 ### "./code/seasonal_trend_temperature.m":
     - uses "data/PM25.csv" and "Variabl_ARMIMA.mat" to visualize monthly trends. 
+    
     - computes the visualization of PM2.5 concentration as a function of temperatures. 
+   
     - saves graphics in "./visualizations/PM2.5_by_month.pdf" and "./visualizations/Temperature_vs_concentrations.pdf"
 
 ### "./code/date_setting.m": 
@@ -60,9 +65,13 @@ From those, we have access to many parameters values such as the time of the mea
 
 ### "./code/model_ARIMA.m:
     - calculates the parameters of ARIMA (c, e, phi and theta) based on the training set.
+    
     - apply the model to the test set, predicts 5 hours ahead each hour.
+   
     - computes the parameters used to compute the AQI for ARIMA using the function "code/define_AQI_values.m", and save them in "results/AQI_parameters_ARIMA.csv".
+   
     - plot the PM2.5 concentrations as a function of time, saved in "visualizations/PM2.5_ARIMA.pdf" 
+   
     - calculates the maximal correlation and the best lag. A lag of 0 hours would be that the model forecasts the concentration right on the spot. the graphic is saved in "visualizations/correlation_ARIMA_model.pdf".
 
 ### "./code/define_RFR_values.m":
@@ -70,11 +79,17 @@ From those, we have access to many parameters values such as the time of the mea
 
 ### "./code/RFR_model.m":
     - computes lags and changes in PM2.5 concentration over recent hours variables.
+    
     - uses those variables and the variables from "variable_forest_model.mat" to train a Random forest regression model. We gave more wheight to peaks and rapid increases for better forecasting of unusual situations. 
+    
     - plot the PM2.5 concentrations as a function of time, saved in "visualizations/PM2.5_Random_Forest_model.pdf"
+    
     - computes the parameters used to compute the AQI for ARIMA using the function "code/define_AQI_values.m", and save them in "results/AQI_parameters_RFR.csv".
+    
     - calculates the maximal correlation and the best lag. The graphic is saved in "visualizations/correlation_RFR_model.pdf".
+    
     - evaluates the importance of each variables used by the regression model, and save the histogram in "RFR_predictors_importance.pdf".
+   
     - computes the statistical metrics of the model and save them in "results/RFR_statistical_metrics.txt"
 
 ### "./code/AQI.c":
