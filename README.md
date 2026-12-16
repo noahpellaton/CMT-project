@@ -1,5 +1,3 @@
-
-### Title : 
 # How accurately can PM2.5 concentrations in Beijing be forecast ?
 
 ## Project Description : 
