@@ -27,7 +27,7 @@ if [[ ! -f "bin/data_processor.exe" || ! -f "bin/AQI.exe" ]]; then
     echo "Please run the compile.sh script first."
     exit 1
 fi
-# execute ARIMA model in MATLAB $
+# execute ARIMA model in MATLAB 
 ./bin/data_processor.exe
 
 PROJECT_DIR="$(pwd -W)" 
