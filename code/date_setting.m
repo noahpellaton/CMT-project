@@ -4,7 +4,7 @@ project_dir = fileparts(fileparts(mfilename("fullpath")));
 load(fullfile(project_dir,"Variable_ARIMA.mat"));
 
 % select the starting date of the forecasting here
-train_end_date = datetime(2016,7,1,22,0,0);
+train_end_date = datetime(2016,3,1,1,0,0);
 
 % the target is the PM2.5 concentration in 5h
 target = [PM25_concentration(6:end); NaN(5,1)]; 
