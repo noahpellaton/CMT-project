@@ -15,25 +15,24 @@ PM25_lag_6h = [NaN(6,1); PM25(1:end-6)];
 
 PM10_lag_1h = [NaN; PM10(1:end-1)];
 PM10_lag_3h = [NaN(3,1); PM10(1:end-3)];
-PM10_lag_6h = [NaN(6,1); PM10(1:end-6)];
+
 
 PM10_change_3h = PM10 - PM10_lag_3h;
 PM25_changes_3h = PM25 - PM25_lag_3h;
 PM25_changes_1h = PM25 - PM25_lag_1h;
 
-PM25_std_6h = movstd(PM25, [5 0], "omitnan");
-PM25_mean_6h = movmean(PM25, [5 0], "omitnan");
+PM25_mean_3h = movmean(PM25, [2 0], "omitnan");
 
-Table = table(dates, PM25, PM25_lag_1h, PM25_lag_3h, PM25_std_6h,...
-    PM25_lag_6h, PM25_mean_6h, PM25_changes_1h, PM25_changes_3h, ...
-    PM10, PM10_lag_1h, PM10_lag_3h, PM10_lag_6h, PM10_change_3h,...
+Table = table(dates, PM25, PM25_lag_1h, PM25_lag_3h, ...
+    PM25_lag_6h, PM25_mean_3h, PM25_changes_1h, PM25_changes_3h, ...
+    PM10, PM10_lag_1h, PM10_lag_3h, PM10_change_3h,...
     Temperature, Wind_speed, Rain, Pressure);
 
 %Training our model
 
 
 % should be the same as the  file "date_setting.m" but we use the RF values
-train_end_date = datetime(2016,7,1,22,0,0);
+train_end_date = datetime(2016,3,1,1,0,0);
 
 % the target is the PM2.5 concentration in 5h
 target = [PM25(6:end); NaN(5,1)]; 
@@ -86,7 +85,7 @@ plot(date_test, PM25_test, "b-", "LineWidth", 1);
 hold on;
 plot(date_test, forecasted_PM25_5h, "r--", "LineWidth", 1);
 legend("Observed PM2.5", "Forecasted PM2.5")
-xlabel("Date");
+xlabel("Dates");
 ylabel("PM2.5 concentration (µg/m³)");
 grid on;
 saveas(gcf, fullfile(project_dir, "visualizations", "PM2.5_RFR_model.pdf"));
@@ -144,6 +143,9 @@ ylabel("Importance");
 title("Random Forest Predictor Importance");
 xticks(1:numel(importance));
 xticklabels(X_train.Properties.VariableNames);
+
+axis = gca;
+axis.TickLabelInterpreter = "none";
 xtickangle(45);
 grid on;
 saveas(gcf, fullfile(project_dir, "visualizations", "RFR_predictors_importance.pdf"));
