@@ -160,6 +160,7 @@ A C compiler must be installed on your machine. The code is compiled using gcc.e
 
 ### Build
 Describe how the C program should be compiled (using gcc or mex). The executable or shared object file can be placed in the "bin/" directory.
+Our program was built on Microsoft Windows version 26H2, but you should be able to run it on a Linux version. It still requires gcc and MATLAB.
 You can compile the C files by running "compile.sh" on your terminal. For that you must have set the right path, namely the path to this project repository: https://github.com/noahpellaton/CMT-project. 
  
 ### Execute
