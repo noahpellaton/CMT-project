@@ -2,5 +2,5 @@
 *.asv
 *.exe
 results/*
-visualization/*
+visualizations/*
 
