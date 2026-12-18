@@ -1,19 +1,14 @@
 %% implementation of arima
 % This code calculates the parameters of ARIMA (c, e, phi and theta) based on the training set
-% It applies the model to the test set, predicts 5 hours ahead each hour.
-% It also computes the parameters used to compute the AQI for ARIMA using the function "code/define_AQI_values.m",
-% and saves them in "results/AQI_parameters_ARIMA.csv".
-% It plots the PM2.5 concentrations as a function of time, saved in "visualizations/PM2.5_ARIMA.pdf" 
-% It calculates the maximal correlation and the best lag.
-% A lag of 0 hours would mean that the model forecasts the concentration right on the spot. 
-% The graphic is saved in "visualizations/correlation_ARIMA_model.pdf".
-
 
 clear;
 clc;
 project_dir = fileparts(fileparts(mfilename("fullpath")));
 load(fullfile(project_dir,"Variable_ARIMA.mat"));
 load(fullfile(project_dir,"dates_separation.mat"));
+
+% It applies the model to the test set, predicts 5 hours ahead each hour.
+% and computes the parameters used to compute the AQI for ARIMA using the function "code/define_AQI_values.m",
 
 %separate train and test data
 train_concentration = concentration_valid(train_idx);
@@ -79,7 +74,7 @@ forecasted_dates = [dates_test;future_dates];
 test_concentration = [test_concentration ; NaN(num_hours,1)];
 save(fullfile(project_dir,"Variable_ARIMA.mat"), "estimate_Model1", "train_concentration", "-append" );
 
-%Computing AQI values and create file
+%Computing AQI values saves them in "results/AQI_parameters_ARIMA.csv".
 define_AQI_parameters(forecasted_concentration,test_concentration,forecasted_dates, "ARIMA");
 
 % create file with forecasted value 
@@ -88,7 +83,7 @@ Forecast_table = table(forecasted_dates, test_concentration, forecasted_concentr
     VariableNames = ["dates", "observed_PM25", "forecasted_PM25_5h"]);
 writetable(Forecast_table, fullfile(project_dir, "results", "forecasted_PM25_ARIMA_5h.csv"));
 
-%Plot
+% plots the PM2.5 concentrations as a function of time, saved in "visualizations/PM2.5_ARIMA.pdf"
 plot(forecasted_dates, test_concentration, "b", "LineWidth", 1);
 hold on
 
@@ -146,4 +141,4 @@ ylabel("Correlation");
 title("Temporal shift ARIMA");
 grid on;
 saveas(gcf, fullfile(project_dir,"visualizations", "correlation_ARIMA_model.pdf"));
-   
+% The graph is saved in "visualizations/correlation_ARIMA_model.pdf".   
