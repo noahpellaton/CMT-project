@@ -23,7 +23,7 @@ The program works for one station at a time. To change station, two minor change
 "./docs" contains our report.
 
 ## Input files
-We have 12 input files for the 12 air monitoring stations located near Beijing. Those files were taken from the website [1]. 
+We have 12 input files for the 12 air monitoring stations located near Beijing. Those files were taken from the website [1]. For simplicity, we changed the original names of the files to "Station_names.csv" 
 Each contains various air parameters, over a four year period :
 ### "./data/{station_name}.csv": 
     - one datafile for each station.
@@ -180,9 +180,12 @@ You can compile the C files by running "compile.sh" on your terminal. For that y
 
 Describe how the program should be executed. Ideally, it will be automated to one line of code in a terminal running Bash (e.g., matlab -batch src/myscript), with the outputs generated to "./results".
 
-Before the first run, open "script.sh" and set the "MATLAB" variable to your own MATLAB installation path
+Before the first run, open "script.sh" and set the "MATLAB" variable to your own MATLAB installation path.
 
-To execute the program, you must use the command "./script.sh" in the terminal. Make sure that you have compile the c programs first, and that 
+To execute the program, you must write this command in the terminal:
+    
+    - ./script.sh
+   Make sure that you have compile the c programs first, and that 
 
 Then you must open your UCRT64 terminal and write :
 
