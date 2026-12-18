@@ -161,6 +161,7 @@ You can find our final report in the "./docs/" folder.
 ## Running the program
 
 ### Dependencies
+Clone this github repositoy on your machine : https://github.com/noahpellaton/CMT-project. 
 
 The operating system is Microsoft Windows version 26H2 (26300.9818), but you should be able to run it on Linux.
 
@@ -170,8 +171,6 @@ The programm can be run with the MATLAB 26.1 version or higher, but it may work 
     optimization Toolbox (version 26.1)
 
 A C compiler must be installed on your machine. The code is compiled using gcc.exe (Rev4, Built by MSYS2 project) version 16.2.0 or higher. 
-
-Clone this github repositoy on your machine : https://github.com/noahpellaton/CMT-project. 
 
 ### Build
 
