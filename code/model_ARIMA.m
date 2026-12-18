@@ -24,27 +24,21 @@ n_test = length(test_concentration);
 n_train = length(train_concentration);
 
 %Computing the model
-seasonal_period = 8760; % 12 months for hourly data (365*24)
-Model1 = arima("ARLags", 1, "MALags", 1, ...
-    "SARLags", seasonal_period, ...
-    "SMALags", seasonal_period);
+Model1 = arima(1,0,1);
 estimate_Model1 = estimate(Model1, train_concentration);
 
-num_hours = 5; % predict 5 hours ahead
+[E, ~] = infer(estimate_Model1, train_concentration);
+y_last_value = train_concentration(end);
+e_last_value = E(end);
+
+c = estimate_Model1.Constant
+phi = estimate_Model1.AR{1}
+theta = estimate_Model1.MA{1}
+
+
+num_hours = 5; % predict 5 hours ahead 
 forecasted_concentration = NaN(n_test + num_hours,1);
 
-for i = 1:n_test
-
-    % Include training data and observed test data up to time i
-    history = [train_concentration; test_concentration(1:i)];
-
-    % Forecast 5 hours ahead
-    y_forecast = forecast(estimate_Model1, num_hours, history);
-
-    % Store the 5-hour-ahead forecast
-    forecasted_concentration(i + num_hours) = y_forecast(end);
-
-end
 
 for i = 1 : n_test
     y_actual = test_concentration(i);
