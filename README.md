@@ -56,7 +56,7 @@ Our output files are divided between 2 sections :
 
     "./visualizations/correlation_{name}_model.pdf": correlation between the forecasted concentrations and different lags in the real values. 
       
-    "./visualizations/RFR_predictors_importance.pdf": importance of each predictor used by the regression model
+    "./visualizations/RFR_predictors_importance.pdf": importance of each predictor used by the regression model.
 
 
 ## Report
