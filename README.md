@@ -82,7 +82,21 @@ You can find our final report in the "./docs/" folder.
 first, Clone this github repositoy on your machine : https://github.com/noahpellaton/CMT-project. 
 
 
-The operating system is Microsoft Windows version 26H2 (26300.9818), but you should be able to run it on Linux.
+The operating system is Microsoft Windows version 26H2 (26300.9818), but the programs works on Linux too.
+For Linux users, you must change line 9 to 13 in "./bin/script.sh :
+
+    # for Linux users :
+    # PROJECT_DIR="$(pwd)"
+
+    #for Windows users:
+    PROJECT_DIR="$(pwd -W)"
+
+to : 
+    # for Linux users :
+    PROJECT_DIR="$(pwd)"
+
+    #for Windows users:
+    #PROJECT_DIR="$(pwd -W)"
 
 The programm can be run with the MATLAB 26.1 version or higher, but it may work with a previous version. You must install two matlab toolboxes: 
     statistics and machine learning Toolbox (version 26.1)

@@ -6,6 +6,14 @@ echo "removing old results..."
 rm -f results/*
 rm -f visualization/*
 
+# for Linux users :
+# PROJECT_DIR="$(pwd)"
+
+#for Windows users:
+PROJECT_DIR="$(pwd -W)"
+
+
+
 # enter your own MATLAB installation path here 
 MATLAB="C:/Users/Noah/Programm/bin/matlab.cmd"
 # C:\Program Files\MATLAB\R2026a\bin\matlab.exe
@@ -29,9 +37,6 @@ if [[ ! -f "bin/data_processor.exe" || ! -f "bin/AQI.exe" ]]; then
 fi
 # execute ARIMA model in MATLAB $
 ./bin/data_processor.exe
-
-PROJECT_DIR="$(pwd)"
-
 
 echo "defining variable needed for the ARIMA model"
 "$MATLAB" -batch "cd('$PROJECT_DIR'); run('code/define_ARIMA_values.m')"
