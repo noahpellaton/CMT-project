@@ -1,4 +1,5 @@
-# This script compiles the C files. Run it before "./script.sh"
+# This script compiles the C files. 
+#Run it before "./script.sh"
 
 cd "$(dirname "$0")"
 echo "Compiling C programs..."
