@@ -184,8 +184,8 @@ Before the first run, open "script.sh" and set the "MATLAB" variable to your own
 
 To execute the program, you must write this command in the terminal:
     
-    - ./script.sh
-   Make sure that you have compile the c programs first, and that 
+    ./script.sh
+Make sure that you have compiled the C programs first, and that Matlab is installed with the right toolboxes.
 
 Then you must open your UCRT64 terminal and write :
 
