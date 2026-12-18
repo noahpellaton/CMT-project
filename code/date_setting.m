@@ -1,4 +1,7 @@
 %% set target and train end date
+% separates the dates into a training set and a test set for ARIMA. 
+% You can change the forecast starting point here.
+% It should be the same as "train_end_date" in "./code/RFR_model.m"
 
 project_dir = fileparts(fileparts(mfilename("fullpath")));
 load(fullfile(project_dir,"Variable_ARIMA.mat"));

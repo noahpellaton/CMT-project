@@ -1,3 +1,7 @@
+// In this script, you can select the station you want to work on.
+// It processes the data to keep only the columns of interest for ARIMA.
+// And saves the desired columns in a csv file : "data/PM25.csv"
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

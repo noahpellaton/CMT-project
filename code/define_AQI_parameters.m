@@ -1,3 +1,6 @@
+% MATLAB function that calculates the parameters required for the Air Quality Index computation. 
+% It takes into account the real values of the last 19 hours and the forecasted concentration over the next 5 hours.
+
 function define_AQI_parameters(forecasted_concentrations, mesure_concentrations, dates, model)
    
     project_dir = fileparts(fileparts(mfilename("fullpath")));

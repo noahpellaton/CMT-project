@@ -1,4 +1,7 @@
-% comparison of the two models
+% This script compares both AQI results, and plot the diffrences over time,
+% graphic saved in "visualizations/AQI_model_comparison.pdf".
+% It also calculates the correlation between models
+% And set alarm messages and time of the alarm. Saves it in "results/Alarm_ARIMA.csv" and in "results/Alarm_RFR.csv".
 
 project_dir = fileparts(fileparts(mfilename("fullpath")));
 ARIMA = readtable(fullfile(project_dir, "results", "AQI_ARIMA.csv"));
