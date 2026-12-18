@@ -23,95 +23,11 @@ The program works for one station at a time. To change station, two minor change
 "./docs" contains our report.
 
 ## Input files
-We have 12 input files for the 12 air monitoring stations located near Beijing. Those files were taken from the website [1]. For simplicity, we changed the original names of the files to "Station_names.csv" 
+We have 12 input files for the 12 air monitoring stations located near Beijing. Those files were taken from the website [1]. 
 Each contains various air parameters, over a four year period :
 ### "./data/{station_name}.csv": 
     - one datafile for each station.
 From those, we have access to many parameters values such as the time of the measure (year, month, day, hours), the PM2.5 concentration and also the one of other air pollutants. We also had access to different meteorological parameters like the temperature, the wind speed, the rain... We decided to use the measurements from only one station, Dongsi, because it is the most representative of the air in Beijing, as it is located in an important urban area, but our code can be applied to all the other ones.
-
-## Code files
-
-### "./compile.sh": 
-    - compiles the C files. To run before "./script.sh"
-
-### "./script.sh" :
-    - runs all the files of the programm. Replace the path for MATLAB with your the MATLAB path of your own PC.
-
-### "./code/data_processor.c":
-    - selects the station you want to work on.
-    
-    - process the data to keep only the columns of interest for ARIMA.
-    
-    - save the desired columns in a csv file : "data/PM25.csv"
-
-
-### "./code/define_ARIMA_values.m": 
-    - uses "data/PM25.csv" to define different variables of interest for the forecasting with ARIMA.
-   
-    - saves them in "Variable_ARIMA.mat". 
-
-### "./code/seasonal_trend_temperature.m":
-    - uses "data/PM25.csv" and "Variabl_ARMIMA.mat" to visualize monthly trends. 
-    
-    - computes the visualization of PM2.5 concentration as a function of temperatures. 
-   
-    - saves graphics in "./visualizations/PM2.5_by_month.pdf" and "./visualizations/Temperature_vs_concentrations.pdf"
-
-### "./code/date_setting.m": 
-    - separates the dates into a training set and a test set for ARIMA. You can change the forecast starting point here.
-     It should be the same as "train_end_date" in "./code/RFR_model.m"
-
-### "./code/define_AQI_parameters.m:
-    - MATLAB function that calculates the parameters required for the Air Quality Index computation. 
-    It takes into account the real values of the last 19 hours and the forecasted concentration over the next 5 hours.
-
-### "./code/model_ARIMA.m:
-    - calculates the parameters of ARIMA (c, e, phi and theta) based on the training set.
-    
-    - apply the model to the test set, predicts 5 hours ahead each hour.
-   
-    - computes the parameters used to compute the AQI for ARIMA using the function "code/define_AQI_values.m",
-    and save them in "results/AQI_parameters_ARIMA.csv".
-   
-    - plot the PM2.5 concentrations as a function of time, saved in "visualizations/PM2.5_ARIMA.pdf" 
-   
-    - calculates the maximal correlation and the best lag.
-    A lag of 0 hours would mean that the model forecasts the concentration right on the spot. 
-    The graphic is saved in "visualizations/correlation_ARIMA_model.pdf".
-
-### "./code/define_RFR_values.m":
-    - uses one "data/{station_name}.csv" file to determine the variables needed by the RFR model. 
-      Save them in "variable_forest_model.mat"
-
-### "./code/RFR_model.m":
-    - computes lags and changes in PM2.5 concentration over recent hours variables.
-    
-    - uses those variables and the variables from "variable_forest_model.mat" to train a Random forest regression model. 
-    We gave more wheight to peaks and rapid increases for better forecasting of unusual situations. 
-    
-    - plot the PM2.5 concentrations as a function of time, saved in "visualizations/PM2.5_Random_Forest_model.pdf"
-    
-    - computes the parameters used to compute the AQI for ARIMA using the function "code/define_AQI_values.m", and save them in "results/AQI_parameters_RFR.csv".
-    
-    - calculates the maximal correlation and the best lag. The graphic is saved in "visualizations/correlation_RFR_model.pdf".
-    
-    - evaluates the importance of each variables used by the regression model, and save the histogram in "RFR_predictors_importance.pdf".
-   
-    - computes the statistical metrics of the model and save them in "results/RFR_statistical_metrics.txt"
-
-### "./code/AQI.c":
-    - computes the AQI for the results of both models. save the results in "results/AQI_ARIMA.csv" and "results/AQI_RFR.csv"
-
-### "./code/model_comparison.m":
-
-    - compares both AQI results, and plot the diffrences over time,
-      gaphic saved in "visualizations/AQI_model_comparison.pdf".
-
-    - calculates correlation between models 
-
-    - set alarm messages and time of the alarm. Saves it in "results/Alarm_ARIMA.csv" and in "results/Alarm_RFR.csv".
-
-
 
 ## Output files
 
@@ -161,7 +77,6 @@ You can find our final report in the "./docs/" folder.
 ## Running the program
 
 ### Dependencies
-Clone this github repositoy on your machine : https://github.com/noahpellaton/CMT-project. 
 
 The operating system is Microsoft Windows version 26H2 (26300.9818), but you should be able to run it on Linux.
 
@@ -172,6 +87,8 @@ The programm can be run with the MATLAB 26.1 version or higher, but it may work 
 
 A C compiler must be installed on your machine. The code is compiled using gcc.exe (Rev4, Built by MSYS2 project) version 16.2.0 or higher. 
 
+Clone this github repositoy on your machine : https://github.com/noahpellaton/CMT-project. 
+
 ### Build
 
 You can compile the C files by running "compile.sh" on your terminal. For that you must have set the right path, namely the path to this project repository. 
@@ -180,12 +97,11 @@ You can compile the C files by running "compile.sh" on your terminal. For that y
 
 Describe how the program should be executed. Ideally, it will be automated to one line of code in a terminal running Bash (e.g., matlab -batch src/myscript), with the outputs generated to "./results".
 
-Before the first run, open "script.sh" and set the "MATLAB" variable to your own MATLAB installation path.
+Before the first run, open "script.sh" and set the "MATLAB" variable to your own MATLAB installation path
 
-Make sure that you have compiled the C programs first, and that Matlab is installed with the right toolboxes.
+To execute the program, you must use the command "./script.sh" in the terminal. Make sure that you have compile the c programs first, and that 
 
 Then you must open your UCRT64 terminal and write :
-
     - cd "your path to the project repository??"
     
     - "./compile.sh"  # compiles the C programs
@@ -211,5 +127,8 @@ We used ChatGPT and the VScode chatbot to help us resolve path problem we had wh
 We used ChatGPT to evaluate what model we could try, after seeing that ARIMA couldn't forecast the PM2.5 concentration without a delay. It advised us to try a machine learning regression model and a deep learning model. We then put aside this last option since the results weren't satisfactory.
 
 ### Code
+Describe large code contributions not mentioned in the code itself (for small blocks of code or functions, sources can be cited in the code).
 Every code contributions are mentioned in the code itself. 
 
+taken from other programs
+generated by LLMs (including documentation) - specify which LLM
