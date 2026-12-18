@@ -1,4 +1,0 @@
-Statistical metrics for Random Forest Regression model
-RMSE: 58.3174
-MAE: 38.7591
-R2: 0.5895
