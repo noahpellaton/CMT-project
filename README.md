@@ -23,12 +23,14 @@ The program works for one station at a time. To change station, two minor change
 "./docs" contains our report.
 
 ## Input files
+
 We have 12 input files for the 12 air monitoring stations located near Beijing. Those files were taken from the website [1]. For simplicity reasons, we changed the original files name to "station_name.csv".
 Each contains various air parameters, over a four year period :
 
 ### "./data/{station_name}.csv": 
+
     - one datafile for each station.
-From those, we have access to many parameters values such as the time of the measure (year, month, day, hours), the PM2.5 concentration and also the one of other air pollutants. We also had access to different meteorological parameters like the temperature, the wind speed, the rain... We decided to use the measurements from only one station, Dongsi, because it is the most representative of the air in Beijing, as it is located in an important urban area, but our code can be applied to all the other ones.
+From those, we have access to many parameters values such as the time of the measure (year, month, day, hours), the PM2.5 concentration and also the concentraton of other air pollutants. We also had access to different meteorological parameters like the temperature, the wind speed, the rain... We decided to use the measurements from only one station, Dongsi, because it is the most representative of the air in Beijing, as it is located in an important urban area, but our code can be applied to all the other ones.
 
 ## Output files
 Our output files are divided between 2 sections : 
@@ -119,6 +121,11 @@ Noah Pellaton and Manon Caillaud
 ### Data sources
 We took all our data from the same source : 
 [1] Chen, S. (2017). Beijing multi-site air quality [Jeu de données]. UCI Machine Learning Repository. https://doi.org/10.24432/C5RK5G
+We just changed the name of the original datafiles to :
+
+    {station_name}.csv
+
+this makes it easier to change the station of interest. 
 
 ### Use of AI
 
