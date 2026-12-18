@@ -3,7 +3,7 @@
 ## Project Description : 
 
 Over the last decades, air pollution has become a major environmental and human health issue in China. PM2.5 is one of the main air pollutant in Beijing and raised some concerns about different health risks. 
-This program forecast the PM2.5 concentration 5 hours ahead, using two different regression models (ARIMA and RFR), based on the past patterns of concentration and other atmospheric variables. The final purpose of this program is to generate an alarm when the pollution represent consequent health risks, which is evaluate using the Air Quality Index (AQI).
+This program forecasts the PM2.5 concentration 5 hours ahead, using two different regression models (ARIMA and RFR), based on the past patterns of concentration and other atmospheric variables. The final purpose of this program is to generate an alarm when the pollution represents consequent health risks, which is evaluated using the Air Quality Index (AQI).
 
 The program works for one station at a time. To change station, two minor changes must be done:
 
