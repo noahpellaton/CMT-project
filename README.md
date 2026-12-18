@@ -185,6 +185,7 @@ Before the first run, open "script.sh" and set the "MATLAB" variable to your own
 To execute the program, you must use the command "./script.sh" in the terminal. Make sure that you have compile the c programs first, and that 
 
 Then you must open your UCRT64 terminal and write :
+
     - cd "your path to the project repository??"
     
     - "./compile.sh"  # compiles the C programs
