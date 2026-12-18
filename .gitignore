@@ -1,6 +1,7 @@
 *.mat
 *.asv
 *.exe
-results/*
-visualizations/*
+results/*.csv
+results/*.txt
+visualizations/*.pdf
 
