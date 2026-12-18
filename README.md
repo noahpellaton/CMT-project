@@ -80,7 +80,7 @@ You can find our final report in the "./docs/" folder.
 ### Dependencies
 
 first, Clone this github repositoy on your machine : https://github.com/noahpellaton/CMT-project. 
-set your therminal to the right path, i.e. open the folder "CMT-project".
+
 
 The operating system is Microsoft Windows version 26H2 (26300.9818), but you should be able to run it on Linux.
 
@@ -94,22 +94,22 @@ A C compiler must be installed on your machine. The code is compiled using gcc.e
 
 ### Build
 
-You can compile the C files by running "compile.sh" on your terminal. For that you must have set the right path, namely the path to this project repository. 
+You can compile the C files by running on your terminal : 
+
+        ./bin/compile.sh
+
+ For that you must have set the right path, namely the path to this project repository. 
  
 ### Execute
 
-Describe how the program should be executed. Ideally, it will be automated to one line of code in a terminal running Bash (e.g., matlab -batch src/myscript), with the outputs generated to "./results".
+Before the first run, open "./bin/script.sh" and set the "MATLAB" variable to your own MATLAB installation path
 
-Before the first run, open "script.sh" and set the "MATLAB" variable to your own MATLAB installation path
+before executing the program, make sure that that MATLAB is installed on your machine and that you have compiled the c files.
 
-To execute the program, you must use the command "./script.sh" in the terminal. Make sure that you have compile the c programs first, and that 
+Then you must open your terminal and write :
+    cd "path to the project repository"
 
-Then you must open your UCRT64 terminal and write :
-    - cd "your path to the project repository??"
-    
-    - "./compile.sh"  # compiles the C programs
-
-    - "./script.sh"   # runs the whole program
+    ./bin/script.sh   # runs the whole program
 
 ## Contributors
 Noah Pellaton and Manon Caillaud 

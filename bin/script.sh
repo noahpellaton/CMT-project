@@ -1,6 +1,6 @@
 # configuration
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 echo "removing old results..."
 rm -f results/*
