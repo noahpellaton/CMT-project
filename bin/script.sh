@@ -15,7 +15,7 @@ PROJECT_DIR="$(pwd -W)"
 
 
 # enter your own MATLAB installation path here 
-MATLAB="C:/Users/Noah/Programm/bin/matlab.cmd"
+MATLAB="C:\Program Files\MATLAB\R2026a\bin\matlab.exe"
 # C:\Program Files\MATLAB\R2026a\bin\matlab.exe
 # 1. Option 1: pass data through files
 
