@@ -102,7 +102,10 @@ You can compile the C files by running on your terminal :
 
         ./bin/compile.sh
 
- For that you must have set the right path, namely the path to this project repository. 
+ For that you must have set the right path, by writing this command : 
+
+    cd "path to the project repository"
+    
  
 ### Execute
 
@@ -110,7 +113,6 @@ Before the first run, open "./bin/script.sh" and set the "MATLAB" variable to yo
 In addition, make sure that that MATLAB is installed on your machine and that you have compiled the C files.
 
 Then you must open your terminal and write :
-    cd "path to the project repository"
 
     ./bin/script.sh   # runs the whole program
 
