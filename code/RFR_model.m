@@ -12,7 +12,7 @@ project_dir = fileparts(fileparts(mfilename("fullpath")));
 
 load(fullfile(project_dir,"variable_forest_model.mat"));
 
-% for the best results possible , we give the model many variable.
+% for the best results possible , we give the model many variables.
 % At the end of this program, we plot a histogram with the importance
 % each variable takes 
 PM25_lag_1h = [NaN; PM25(1:end-1)];
@@ -37,7 +37,6 @@ Table = table(dates, PM25, PM25_lag_1h, PM25_lag_3h, ...
 
 %Training our model
 
-
 % should be the same as the  file "date_setting.m" but we use the RF values
 train_end_date = datetime(2016,3,1,1,0,0);
 
@@ -47,7 +46,6 @@ future_dates = dates(end) + duration(1:5,0,0)';
 
 target_dates = [dates(6:end); future_dates];
 
-%valid_rows = all(isfinite(Table{:,2:end}),2) & isfinite(target);
 
 train_idx = target_dates < train_end_date;
 test_idx = target_dates >= train_end_date;

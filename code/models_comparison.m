@@ -1,7 +1,4 @@
-% This script compares both AQI results, and plot the diffrences over time,
-% graphic saved in "visualizations/AQI_model_comparison.pdf".
-% It also calculates the correlation between models
-% And set alarm messages and time of the alarm. Saves it in "results/Alarm_ARIMA.csv" and in "results/Alarm_RFR.csv".
+% This script compares both AQI results, and plot the diffrences over time
 
 project_dir = fileparts(fileparts(mfilename("fullpath")));
 ARIMA = readtable(fullfile(project_dir, "results", "AQI_ARIMA.csv"));
@@ -27,6 +24,7 @@ ylabel("AQI");
 grid on;
 saveas(gcf, fullfile(project_dir, "visualizations", "AQI_model_comparisons.pdf"));
 hold off
+% graph saved in "visualizations/AQI_model_comparison.pdf".
 
 
 % find common dates 
@@ -37,7 +35,7 @@ hold off
 ARIMA_AQI_correlation = ARIMA_AQI(idx_ARIMA);
 Random_forest_correlation = Random_forest_AQI(idx_RF);
 
-% correlation
+% calculates the correlation
 correlation = corr(Random_forest_correlation(:),ARIMA_AQI_correlation(:));
 
 fprintf("number of common dates : %d\n", length(common_dates));
@@ -76,7 +74,9 @@ end
 random_forest.label = forest_AQI_label;
 writetable(random_forest,fullfile(project_dir, "results","AQI_RFR.csv"));
 
-% set alarm for ARIMA 
+% Set alarm messages and time of the alarm. Saves it in "results/Alarm_ARIMA.csv" and in "results/Alarm_RFR.csv".
+
+% for ARIMA 
 
 very_hazardous_idx_ARIMA = (ARIMA_AQI_label == "Very hazardous");
 hazardous_idx_ARIMA = (ARIMA_AQI_label == "Hazardous");
@@ -106,7 +106,7 @@ Table_ARIMA = table(high_pollution_dates_ARIMA, Alarm_ARIMA, ...
     VariableNames =["date", "alarm"]);
 writetable(Table_ARIMA, fullfile(project_dir,"results","high_pollution_ARIMA.csv"));
 
-% Set alarm for Random Forest regression
+% for Random Forest regression
 
 very_hazardous_idx_RF = (forest_AQI_label == "Very hazardous");
 hazardous_idx_RF = (forest_AQI_label == "Hazardous");
