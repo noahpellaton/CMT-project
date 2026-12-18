@@ -1,4 +1,11 @@
 % random forest regression 
+% It plots the PM2.5 concentrations as a function of time, and saves it in "visualizations/PM2.5_Random_Forest_model.pdf"
+% computes the parameters used to compute the AQI for ARIMA using the function "code/define_AQI_values.m", and save them in "results/AQI_parameters_RFR.csv".
+% calculates the maximal correlation and the best lag. The graphic is saved in "visualizations/correlation_RFR_model.pdf".
+% evaluates the importance of each variables used by the regression model, and saves the histogram in "RFR_predictors_importance.pdf".
+% computes the statistical metrics of the model and save them in "results/RFR_statistical_metrics.txt"
+
+
 clear;
 clc;
 project_dir = fileparts(fileparts(mfilename("fullpath")));

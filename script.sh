@@ -1,4 +1,7 @@
 # configuration
+# This script runs all the files of the program. 
+# Replace the path for MATLAB with the MATLAB path of your own PC.
+
 set -e
 cd "$(dirname "$0")"
 

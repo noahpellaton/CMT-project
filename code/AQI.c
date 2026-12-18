@@ -3,6 +3,7 @@
 # define MAX_TABLE_LENGTH 36000
 
 // in this file we compute the Air Quality Index at a given time, to set an alarm if the AQI is > 300
+// the results are saved in "results/AQI_ARIMA.csv" and "results/AQI_RFR.csv"
 
 struct AQI_parameters {
     char date[32];

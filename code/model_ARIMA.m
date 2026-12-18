@@ -1,4 +1,13 @@
 %% implementation of arima
+% This code calculates the parameters of ARIMA (c, e, phi and theta) based on the training set
+% It applies the model to the test set, predicts 5 hours ahead each hour.
+% It also computes the parameters used to compute the AQI for ARIMA using the function "code/define_AQI_values.m",
+% and saves them in "results/AQI_parameters_ARIMA.csv".
+% It plots the PM2.5 concentrations as a function of time, saved in "visualizations/PM2.5_ARIMA.pdf" 
+% It calculates the maximal correlation and the best lag.
+% A lag of 0 hours would mean that the model forecasts the concentration right on the spot. 
+% The graphic is saved in "visualizations/correlation_ARIMA_model.pdf".
+
 
 clear;
 clc;

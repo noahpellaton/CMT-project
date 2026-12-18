@@ -1,4 +1,7 @@
 %% creating variable used by the RFR model
+% uses one "data/{station_name}.csv" file to determine the variables needed by the RFR model. 
+% and saves them in "variable_forest_model.mat"
+
 clear;
 clc;
 project_dir = fileparts(fileparts(mfilename("fullpath")));
