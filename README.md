@@ -92,6 +92,7 @@ For Linux users, you must change line 9 to 13 in "./bin/script.sh :
     PROJECT_DIR="$(pwd -W)"
 
 to : 
+
     # for Linux users :
     PROJECT_DIR="$(pwd)"
 
