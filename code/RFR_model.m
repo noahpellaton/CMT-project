@@ -1,10 +1,4 @@
 % random forest regression 
-% It plots the PM2.5 concentrations as a function of time, and saves it in "visualizations/PM2.5_Random_Forest_model.pdf"
-% computes the parameters used to compute the AQI for ARIMA using the function "code/define_AQI_values.m", and save them in "results/AQI_parameters_RFR.csv".
-% calculates the maximal correlation and the best lag. The graphic is saved in "visualizations/correlation_RFR_model.pdf".
-% evaluates the importance of each variables used by the regression model, and saves the histogram in "RFR_predictors_importance.pdf".
-% computes the statistical metrics of the model and save them in "results/RFR_statistical_metrics.txt"
-
 
 clear;
 clc;
@@ -46,7 +40,6 @@ future_dates = dates(end) + duration(1:5,0,0)';
 
 target_dates = [dates(6:end); future_dates];
 
-
 train_idx = target_dates < train_end_date;
 test_idx = target_dates >= train_end_date;
 
@@ -77,13 +70,13 @@ Random_forest_model = fitrensemble(X_train, PM25_train,...
 forecasted_PM25_5h = predict(Random_forest_model,X_test);
 %computing AQI value & creating files 
 
-
 define_AQI_parameters(forecasted_PM25_5h, PM25_test, date_test,"RFR")
 
 % create file with forecasted value 
 Forecast_table = table(date_test, PM25_test, forecasted_PM25_5h, ...
     VariableNames = ["dates", "observed_PM25", "forecasted_PM25_5h"]);
 writetable(Forecast_table, fullfile( project_dir, "results" , "forecasted_PM25_RFR_5h.csv"));
+
 %Plot
 figure;
 plot(date_test, PM25_test, "b-", "LineWidth", 1);
@@ -163,7 +156,7 @@ R2 = 1 - sum(residual.^2, "omitnan") / ...
     sum((PM25_test - mean(PM25_test, "omitnan")).^2, "omitnan");
 
 
-% saving the statistical metrics in a result file
+% saving the statistical metrics in the result file
 metricsFile = fullfile(project_dir, "results", "RFR_statistical_metrics.txt");
 fid = fopen(metricsFile, "w");
 

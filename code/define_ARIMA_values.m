@@ -1,7 +1,5 @@
 %% define variable for ARIMA model
 % This script uses "data/PM25.csv" to define different variables of interest for the forecasting with ARIMA.
-% It saves them in "Variable_ARIMA.mat".
-
 
 clear;
 clc;

@@ -1,9 +1,5 @@
 %% Seasonal Trend Temperature
 
-% It uses "data/PM25.csv" and "Variable_ARIMA.mat" to visualize monthly trends,
-% computes the visualization of PM2.5 concentration as a function of temperatures
-% It also saves graphics in "./visualizations/PM2.5_by_month.pdf" and "./visualizations/Temperature_vs_concentrations.pdf"
-
 clear;
 clc;
 project_dir = fileparts(fileparts(mfilename("fullpath")));
@@ -43,5 +39,5 @@ title("Temperature vs. PM2.5 concentrations");
 xlim([-20 43]);
 ylim([0 600]);
 
-
+% saves graphs in "./visualizations/PM2.5_by_month.pdf" and "./visualizations/Temperature_vs_concentrations.pdf"
 saveas(gcf, fullfile(project_dir, "visualizations", "Temperature_vs_concentrations.pdf"));

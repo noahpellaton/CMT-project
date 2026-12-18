@@ -1,6 +1,5 @@
 %% creating variable used by the RFR model
 % uses one "data/{station_name}.csv" file to determine the variables needed by the RFR model. 
-% and saves them in "variable_forest_model.mat"
 
 clear;
 clc;
@@ -18,12 +17,10 @@ hour = data.hour;
 dates = datetime(year, month, day, hour, 0, 0);
 PM25 = data.PM2_5;
 
-
 PM10 = data.PM10;
 Temperature = data.TEMP;
 Wind_speed = data.WSPM;
 Pressure = data.PRES;
 Rain = data.RAIN;
-
 
 save(fullfile(project_dir,"variable_forest_model.mat"));
